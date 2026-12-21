@@ -1,0 +1,25 @@
+# Bảo mật — KHÔNG đẩy API key / email lên GitHub (-10 điểm)
+.env
+*.env.local
+
+# Âm thanh & file tạm
+recordings/
+tmp/
+*.wav
+*.mp3
+*.flac
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Vivado generated
+vivado_proj/
+fpga/build/
+reports/
+*.dcp
+*.jou
+*.log
+*.str
+.Xil/

@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VoiceBridge 2026 — Basys 3 Live Dashboard</title>
+  <style>
+    :root {
+      --bg: #0b1019;
+      --card: #131b29;
+      --border: #233049;
+      --text: #e6edf7;
+      --muted: #8ea0b8;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --err: #ef4444;
+      --lcd-bg: #1e4d2b;
+      --lcd-fg: #b8ff9e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 18px; }
+    header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+    }
+    h1 { font-size: 20px; margin: 0; letter-spacing: 0.2px; }
+    .sub { font-size: 12px; color: var(--muted); }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .badge {
+      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--card); color: var(--muted);
+    }
+    .badge.ok { color: var(--ok); border-color: rgba(34,197,94,.45); }
+    .badge.warn { color: var(--warn); border-color: rgba(245,158,11,.45); }
+    .badge.err { color: var(--err); border-color: rgba(239,68,68,.45); }
+    .badge.accent { color: var(--accent); border-color: rgba(56,189,248,.45); }
+    .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+    }
+    .span-12 { grid-column: span 12; }
+    .span-8 { grid-column: span 8; }
+    .span-4 { grid-column: span 4; }
+    @media (max-width: 900px) { .span-8, .span-4 { grid-column: span 12; } }
+    .card h2 {
+      font-size: 12px; text-transform: uppercase; letter-spacing: 0.9px;
+      color: var(--muted); margin: 0 0 10px 0;
+    }
+    .lcd {
+      background: var(--lcd-bg);
+      color: var(--lcd-fg);
+      border: 4px solid #2b3544;
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-family: "Cascadia Mono", "Consolas", monospace;
+      font-size: 22px;
+      letter-spacing: 2px;
+      line-height: 1.4;
+      text-shadow: 0 0 6px rgba(184,255,158,0.4);
+      white-space: pre;
+      overflow: hidden;
+    }
+    .subtitle-box { display: grid; gap: 10px; }
+    .sub-lang { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .8px; }
+    .sub-vi { font-size: 20px; color: #f8fafc; min-height: 28px; }
+    .sub-en { font-size: 26px; font-weight: 700; color: var(--accent); min-height: 36px; }
+    .meter-row { display: flex; align-items: center; gap: 10px; margin-top: 8px; font-size: 12px; color: var(--muted); }
+    .meter {
+      flex: 1; height: 12px; background: #0f1623; border: 1px solid var(--border);
+      border-radius: 999px; overflow: hidden; position: relative;
+    }
+    .meter-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #22c55e, #f59e0b, #ef4444); transition: width 70ms linear; }
+    .controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+    select, input[type="text"], input[type="range"] {
+      background: #0d1421; color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 7px 9px; font-size: 13px;
+    }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+    button {
+      background: #1c283d; color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 12px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    button:hover { border-color: var(--accent); }
+    button.primary { background: #0284c7; border-color: #0ea5e9; color: white; }
+    .lat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
+    .lat-cell { background: #0d1421; border: 1px solid var(--border); border-radius: 8px; padding: 8px; text-align: center; }
+    .lat-val { font-size: 18px; font-weight: 700; color: var(--text); }
+    .lat-lbl { font-size: 11px; color: var(--muted); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-size: 11px; text-transform: uppercase; }
+    .hw-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .pill { font-size: 11px; padding: 3px 8px; border-radius: 6px; background: #0d1421; border: 1px solid var(--border); color: var(--muted); }
+    .pill.on { color: var(--ok); border-color: rgba(34,197,94,.45); }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>VoiceBridge 2026 — Basys 3 Live Translator</h1>
+      <div class="sub">INMP441 (I2S) &rarr; Basys 3 &rarr; USB-UART 2 Mbaud &rarr; Python AI &rarr; MAX98357A + LCD1602</div>
+    </div>
+    <div class="badges">
+      <span id="bConn" class="badge err">FPGA: Disconnected</span>
+      <span id="bState" class="badge accent">IDLE</span>
+      <span id="bAvg" class="badge">Avg 5 câu: -- s</span>
+    </div>
+  </header>
+
+  <div class="grid">
+    <div class="card span-8">
+      <h2>Phụ đề song ngữ trực tiếp</h2>
+      <div class="subtitle-box">
+        <div>
+          <div class="sub-lang">Câu nói gốc</div>
+          <div id="subVi" class="sub-vi">Sẵn sàng — nhấn giữ BTNU hoặc bật SW1 (Auto-VAD)</div>
+        </div>
+        <div>
+          <div class="sub-lang">Bản dịch</div>
+          <div id="subEn" class="sub-en">Ready to translate</div>
+        </div>
+      </div>
+      <div class="lat-grid">
+        <div class="lat-cell"><div id="latStt" class="lat-val">--</div><div class="lat-lbl">STT (ms)</div></div>
+        <div class="lat-cell"><div id="latTr" class="lat-val">--</div><div class="lat-lbl">Dịch (ms)</div></div>
+        <div class="lat-cell"><div id="latTts" class="lat-val">--</div><div class="lat-lbl">TTS + Resample</div></div>
+        <div class="lat-cell"><div id="latTot" class="lat-val">--</div><div class="lat-lbl">Tổng (s)</div></div>
+      </div>
+      <div class="meter-row">
+        <span>MIC VU</span>
+        <div class="meter"><div id="vuBar" class="meter-fill"></div></div>
+        <span id="vuText">SNR 0 dB</span>
+      </div>
+    </div>
+
+    <div class="card span-4">
+      <h2>LCD1602 Mirror (Pmod JB I2C)</h2>
+      <div id="lcdMirror" class="lcd">VoiceBridge 2026
+Ready - Basys 3 </div>
+      <div class="hw-pills">
+        <span id="pLcd" class="pill">LCD: --</span>
+        <span id="pSw1" class="pill">SW1 VAD</span>
+        <span id="pSw2" class="pill">SW2 EN&rarr;VI</span>
+        <span id="pSw3" class="pill">SW3 NR</span>
+        <span id="pOvf" class="pill">OVF</span>
+      </div>
+      <div class="row">
+        <button id="btnReplay">Phát lại (BTNR)</button>
+        <button id="btnTone">Test Loa 440Hz</button>
+        <button id="btnTestLcd">Test LCD</button>
+      </div>
+    </div>
+
+    <div class="card span-12">
+      <h2>Cấu hình &amp; Kiểm tra nhanh</h2>
+      <div class="controls" style="grid-template-columns: repeat(6, minmax(0, 1fr));">
+        <label>Chế độ
+          <select id="cfgMode">
+            <option value="ptt">PTT (Nút BTNU/D)</option>
+            <option value="vad">Auto-VAD (+5đ)</option>
+          </select>
+        </label>
+        <label>Chiều dịch
+          <select id="cfgDir">
+            <option value="vi2en">Việt &rarr; Anh</option>
+            <option value="en2vi">Anh &rarr; Việt</option>
+          </select>
+        </label>
+        <label>STT
+          <select id="cfgStt">
+            <option value="auto">Auto (Google &rarr; Whisper)</option>
+            <option value="google">Google Web Speech</option>
+            <option value="whisper">faster-whisper (Offline)</option>
+          </select>
+        </label>
+        <label>Dịch
+          <select id="cfgTr">
+            <option value="argos">Argos (Offline ~34ms)</option>
+            <option value="auto">Auto (MyMemory &rarr; Argos)</option>
+            <option value="mymemory">MyMemory API</option>
+          </select>
+        </label>
+        <label>Lọc nhiễu DSP
+          <select id="cfgNr">
+            <option value="true">Bật</option>
+            <option value="false">Tắt</option>
+          </select>
+        </label>
+        <label>Âm lượng loa (<span id="volLbl">45%</span>)
+          <input id="cfgVol" type="range" min="10" max="100" value="45" />
+        </label>
+      </div>
+      <div class="row">
+        <input id="testText" type="text" style="flex:1; min-width:260px;"
+               placeholder="Nhập câu tiếng Việt để test dịch -> LCD -> Loa Basys 3..." />
+        <button id="btnSendText" class="primary">Dịch &amp; Phát thử</button>
+      </div>
+    </div>
+
+    <div class="card span-12">
+      <h2>Lịch sử gần nhất</h2>
+      <table>
+        <thead>
+          <tr><th>Giờ</th><th>Chiều</th><th>Câu gốc</th><th>Bản dịch</th><th>Engine</th><th>Độ trễ</th><th>MP3</th></tr>
+        </thead>
+        <tbody id="histBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+
+function setPill(el, on, text) {
+  el.textContent = text;
+  el.classList.toggle("on", !!on);
+}
+
+function updateLcd(l0, l1) {
+  $("lcdMirror").textContent = (l0 || "").padEnd(16).slice(0,16) + "\n" + (l1 || "").padEnd(16).slice(0,16);
+}
+
+function updateConn(connected, port) {
+  const b = $("bConn");
+  b.textContent = connected ? `FPGA: ${port || "OK"}` : "FPGA: Chưa kết nối";
+  b.className = "badge " + (connected ? "ok" : "err");
+}
+
+function updateState(st, err) {
+  const b = $("bState");
+  b.textContent = err ? `${st}: ${err.slice(0,28)}` : st;
+  b.className = "badge " + (st === "ERROR" ? "err" : st === "LISTENING" ? "warn" : st === "PLAYING" ? "ok" : "accent");
+}
+
+function updateAvg(avg) {
+  const b = $("bAvg");
+  if (avg == null) { b.textContent = "Avg 5 câu: -- s"; b.className = "badge"; return; }
+  b.textContent = `Avg 5 câu: ${avg.toFixed(2)} s`;
+  b.className = "badge " + (avg <= 3.0 ? "ok" : avg <= 5.0 ? "warn" : "err");
+}
+
+function updateEntry(e) {
+  if (!e) return;
+  $("subVi").textContent = e.source_text;
+  $("subEn").textContent = e.translated_text;
+  $("latStt").textContent = Math.round(e.stt_ms);
+  $("latTr").textContent = Math.round(e.translate_ms);
+  $("latTts").textContent = Math.round(e.tts_ms + e.resample_ms);
+  $("latTot").textContent = (e.total_ms / 1000).toFixed(2);
+}
+
+function renderHistory(items) {
+  const tb = $("histBody");
+  tb.innerHTML = "";
+  (items || []).forEach(e => {
+    const tr = document.createElement("tr");
+    const mp3 = e.mp3_filename ? `<a href="/api/recordings/${encodeURIComponent(e.mp3_filename)}" style="color:var(--accent)">Nghe</a>` : "-";
+    tr.innerHTML = `<td>${e.timestamp}</td><td>${e.direction}</td><td>${e.source_text}</td>
+      <td><b>${e.translated_text}</b></td><td>${e.stt_engine} / ${e.translate_engine}</td>
+      <td>${(e.total_ms/1000).toFixed(2)} s</td><td>${mp3}</td>`;
+    tb.appendChild(tr);
+  });
+}
+
+function syncSettings(s) {
+  if (!s) return;
+  $("cfgMode").value = s.mode;
+  $("cfgDir").value = s.direction;
+  $("cfgStt").value = s.stt_engine;
+  $("cfgTr").value = s.translate_engine;
+  $("cfgNr").value = String(!!s.noise_filter);
+  const pct = Math.round((s.volume || 0.45) * 100);
+  $("cfgVol").value = pct;
+  $("volLbl").textContent = pct + "%";
+}
+
+function syncHw(hw) {
+  if (!hw) return;
+  setPill($("pLcd"), hw.lcd_ok, hw.lcd_ok ? `LCD ${hw.lcd_addr}` : "LCD NACK");
+  setPill($("pSw1"), hw.sw1_vad, "SW1 VAD");
+  setPill($("pSw2"), hw.sw2_en2vi, "SW2 EN->VI");
+  setPill($("pSw3"), hw.sw3_nr, "SW3 NR");
+  setPill($("pOvf"), !hw.mic_overflow, hw.mic_overflow ? "OVF!" : "Stream OK");
+}
+
+async function postJson(url, body) {
+  const r = await fetch(url, { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify(body || {}) });
+  return r.json();
+}
+
+function bindConfig() {
+  $("cfgMode").onchange = (e) => postJson("/api/config", { mode: e.target.value });
+  $("cfgDir").onchange  = (e) => postJson("/api/config", { direction: e.target.value });
+  $("cfgStt").onchange  = (e) => postJson("/api/config", { stt_engine: e.target.value });
+  $("cfgTr").onchange   = (e) => postJson("/api/config", { translate_engine: e.target.value });
+  $("cfgNr").onchange   = (e) => postJson("/api/config", { noise_filter: e.target.value === "true" });
+  $("cfgVol").oninput   = (e) => { $("volLbl").textContent = e.target.value + "%"; };
+  $("cfgVol").onchange  = (e) => postJson("/api/config", { volume: Number(e.target.value) / 100 });
+  $("btnReplay").onclick = () => postJson("/api/replay");
+  $("btnTone").onclick   = () => postJson("/api/test-tone", { freq_hz: 440, duration_s: 0.6 });
+  $("btnTestLcd").onclick = () => postJson("/api/test-lcd", { line0: "VoiceBridge 2026", line1: "LCD Test OK!" });
+  $("btnSendText").onclick = async () => {
+    const txt = $("testText").value.trim();
+    if (!txt) return;
+    await postJson("/api/test-text", { text: txt });
+    $("testText").value = "";
+  };
+  $("testText").onkeydown = (e) => { if (e.key === "Enter") $("btnSendText").click(); };
+}
+
+function connectWs() {
+  const proto = location.protocol === "https:" ? "wss" : "ws";
+  const ws = new WebSocket(`${proto}://${location.host}/ws`);
+  ws.onmessage = async (ev) => {
+    const msg = JSON.parse(ev.data);
+    if (msg.type === "snapshot") {
+      updateConn(msg.connected, msg.port);
+      updateState(msg.state, msg.error);
+      updateLcd(msg.lcd.line0, msg.lcd.line1);
+      syncSettings(msg.settings);
+      syncHw(msg.hw);
+      updateAvg(msg.avg_latency_5_s);
+      updateEntry(msg.latest);
+      renderHistory(msg.history);
+    } else if (msg.type === "connection") {
+      updateConn(msg.connected, msg.port);
+    } else if (msg.type === "status") {
+      updateState(msg.state, msg.error);
+    } else if (msg.type === "lcd") {
+      updateLcd(msg.line0, msg.line1);
+    } else if (msg.type === "hw") {
+      syncHw(msg.hw);
+      syncSettings(msg.settings);
+    } else if (msg.type === "config") {
+      syncSettings(msg.settings);
+    } else if (msg.type === "vu") {
+      const pct = Math.min(100, Math.max(0, Math.round(msg.rms * 350)));
+      $("vuBar").style.width = pct + "%";
+      $("vuText").textContent = `SNR ${msg.snr_db} dB` + (msg.vad_speech ? " [SPEECH]" : "");
+    } else if (msg.type === "result") {
+      updateEntry(msg.entry);
+      updateAvg(msg.avg_latency_5_s);
+      const h = await (await fetch("/api/history")).json();
+      renderHistory(h.items);
+    }
+  };
+  ws.onclose = () => setTimeout(connectWs, 1500);
+}
+
+bindConfig();
+connectWs();
+</script>
+</body>
+</html>

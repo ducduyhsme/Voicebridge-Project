@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sơ đồ đấu dây hoàn chỉnh — VoiceBridge 2026 (Basys 3)</title>
+  <style>
+    :root {
+      --bg: #0b1019;
+      --card: #131b29;
+      --border: #24324a;
+      --fg: #e6edf7;
+      --muted: #93a4bc;
+      --primary: #0ea5e9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 20px; background: var(--bg); color: var(--fg);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif; line-height: 1.45;
+    }
+    .wrap { max-width: 1220px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    h1 { margin: 0; font-size: 20px; }
+    .sub { font-size: 13px; color: var(--muted); margin-top: 3px; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .badge { padding: 5px 11px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); font-size: 12px; font-weight: 700; font-family: monospace; }
+    button {
+      padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--card); color: var(--fg); font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    button:hover { border-color: var(--primary); }
+    button.active { background: var(--primary); border-color: var(--primary); color: #04131c; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .banner { padding: 10px 14px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; }
+    .swatch { display: inline-block; width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(255,255,255,.45); vertical-align: middle; }
+    .svg-box { padding: 12px; overflow-x: auto; }
+    svg { width: 100%; min-width: 920px; height: auto; display: block; user-select: none; }
+    .wire-path { fill: none; stroke-linecap: round; stroke-linejoin: round; cursor: pointer; transition: opacity 140ms ease, stroke-width 140ms ease; }
+    .wire-hit { fill: none; stroke: transparent; stroke-width: 16; cursor: pointer; }
+    .wire-dim { opacity: 0.14; }
+    .wire-active { opacity: 1 !important; filter: drop-shadow(0 0 6px currentColor); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--border); }
+    th { font-size: 11px; text-transform: uppercase; color: var(--muted); }
+    tr.row-wire { cursor: pointer; }
+    tr.row-wire:hover, tr.row-active { background: rgba(14,165,233,0.14); }
+    .mono { font-family: "Cascadia Mono", Consolas, monospace; font-weight: 700; }
+    .muted { color: var(--muted); }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div>
+      <h1>Sơ đồ đấu dây hoàn chỉnh — VoiceBridge 2026 (Basys 3)</h1>
+      <div class="sub">Bản offline mở trực tiếp trong trình duyệt · Bấm hoặc rê chuột vào từng sợi dây để soi chính xác 2 đầu cắm (khớp <code>voicebridge_basys3.xdc</code>).</div>
+    </div>
+    <div class="row">
+      <span id="progressBadge" class="badge">0 / 21 dây đã cắm</span>
+      <button id="btnResetChecks">Bỏ chọn hết</button>
+    </div>
+  </div>
+
+  <div class="row">
+    <button data-group="all" class="flt-btn active">Tất cả (21 dây)</button>
+    <button data-group="mic" class="flt-btn">1. Micro INMP441 (6 dây)</button>
+    <button data-group="amp" class="flt-btn">2. Ampli + Loa + Nguồn 5V (11 dây)</button>
+    <button data-group="lcd" class="flt-btn">3. LCD1602 I2C (4 dây)</button>
+    <button data-group="pwr" class="flt-btn">4. Nguồn 5V &amp; GND chung</button>
+  </div>
+
+  <div class="card banner">
+    <div class="row">
+      <span id="infoSwatch" class="swatch" style="background:#ef4444"></span>
+      <strong id="infoTitle">Bấm hoặc rê chuột vào bất kỳ dây nào để soi chính xác 2 đầu cắm.</strong>
+    </div>
+    <span id="infoNote" class="muted">NHẮC AN TOÀN: JA12 để trống · +5V chỉ vào MAX98357A VIN · Nối chung GND (JA11 + Ampli + Nguồn 5V).</span>
+  </div>
+
+  <div class="card svg-box">
+    <svg id="circuitSvg" viewBox="0 0 1160 655">
+      <defs>
+        <pattern id="gridDots" width="20" height="20" patternUnits="userSpaceOnUse">
+          <circle cx="10" cy="10" r="1" fill="#94a3b8" opacity="0.16" />
+        </pattern>
+      </defs>
+      <rect x="0" y="0" width="1160" height="655" rx="10" fill="url(#gridDots)" />
+
+      <!-- 1. INMP441 -->
+      <rect x="20" y="20" width="236" height="196" rx="10" fill="#2e1065" stroke="#a855f7" stroke-width="2" />
+      <text x="34" y="44" fill="#f5f3ff" font-size="14" font-weight="700">MICRO INMP441 (I2S)</text>
+      <text x="34" y="60" fill="#c4b5fd" font-size="12">Nguồn 3.3V · Pmod JA trên</text>
+      <circle cx="88" cy="126" r="24" fill="#1e1b4b" stroke="#c084fc" stroke-width="2" stroke-dasharray="4 3" />
+      <circle cx="88" cy="126" r="8" fill="#09090b" stroke="#e9d5ff" stroke-width="1.5" />
+      <text x="34" y="172" fill="#e9d5ff" font-size="12">Lỗ thu âm (mặt sau)</text>
+      <text x="34" y="188" fill="#c4b5fd" font-size="12">Hướng về người nói,</text>
+      <text x="34" y="203" fill="#c4b5fd" font-size="12">cách loa 15–25 cm</text>
+      <g font-size="12" font-family="monospace" font-weight="700" text-anchor="end">
+        <text x="242" y="70"  fill="#fdba74">VDD</text><circle cx="256" cy="66"  r="5" fill="#f97316" stroke="#fff" stroke-width="1.5" />
+        <text x="242" y="96"  fill="#cbd5e1">GND</text><circle cx="256" cy="92"  r="5" fill="#475569" stroke="#fff" stroke-width="1.5" />
+        <text x="242" y="122" fill="#d8b4fe">L/R</text><circle cx="256" cy="118" r="5" fill="#a855f7" stroke="#fff" stroke-width="1.5" />
+        <text x="242" y="148" fill="#86efac">SD</text> <circle cx="256" cy="144" r="5" fill="#22c55e" stroke="#fff" stroke-width="1.5" />
+        <text x="242" y="174" fill="#67e8f9">WS</text> <circle cx="256" cy="170" r="5" fill="#06b6d4" stroke="#fff" stroke-width="1.5" />
+        <text x="242" y="200" fill="#fde047">SCK</text><circle cx="256" cy="196" r="5" fill="#eab308" stroke="#fff" stroke-width="1.5" />
+      </g>
+
+      <!-- 2. MAX98357A -->
+      <rect x="20" y="232" width="236" height="222" rx="10" fill="#172554" stroke="#3b82f6" stroke-width="2" />
+      <text x="34" y="256" fill="#eff6ff" font-size="14" font-weight="700">AMPLI MAX98357A</text>
+      <text x="34" y="272" fill="#93c5fd" font-size="12">Nguồn 5V rời · Pmod JA dưới</text>
+      <rect x="34" y="288" width="128" height="44" rx="6" fill="#0f172a" stroke="#60a5fa" stroke-width="1" />
+      <text x="44" y="307" fill="#fde68a" font-size="12" font-weight="700">GAIN: Để trống</text>
+      <text x="44" y="323" fill="#94a3b8" font-size="12">(Mặc định 9 dB)</text>
+      <rect x="34" y="346" width="128" height="58" rx="6" fill="#450a0a" stroke="#ef4444" stroke-width="1.2" />
+      <text x="44" y="365" fill="#fecaca" font-size="12" font-weight="700">LƯU Ý NGUỒN:</text>
+      <text x="44" y="381" fill="#fca5a5" font-size="12">VIN chỉ nối +5V rời</text>
+      <text x="44" y="396" fill="#fca5a5" font-size="12">GND chung JA11!</text>
+      <g font-size="12" font-family="monospace" font-weight="700" text-anchor="end">
+        <text x="242" y="264" fill="#fde047">BCLK</text><circle cx="256" cy="260" r="5" fill="#eab308" stroke="#fff" stroke-width="1.5" />
+        <text x="242" y="290" fill="#67e8f9">LRC</text> <circle cx="256" cy="286" r="5" fill="#06b6d4" stroke="#fff" stroke-width="1.5" />
+        <text x="242" y="316" fill="#93c5fd">DIN</text> <circle cx="256" cy="312" r="5" fill="#3b82f6" stroke="#fff" stroke-width="1.5" />
+        <text x="242" y="342" fill="#f9a8d4">SD</text>  <circle cx="256" cy="338" r="5" fill="#ec4899" stroke="#fff" stroke-width="1.5" />
+        <text x="242" y="368" fill="#cbd5e1">GND</text> <circle cx="256" cy="364" r="5" fill="#475569" stroke="#fff" stroke-width="1.5" />
+        <text x="242" y="396" fill="#fca5a5">VIN</text> <circle cx="256" cy="392" r="5" fill="#ef4444" stroke="#fff" stroke-width="1.5" />
+      </g>
+      <text x="86"  y="440" fill="#fda4af" font-size="12" font-family="monospace" font-weight="700" text-anchor="middle">SPK+</text>
+      <circle cx="86"  cy="454" r="6" fill="#fb7185" stroke="#fff" stroke-width="1.5" />
+      <text x="166" y="440" fill="#5eead4" font-size="12" font-family="monospace" font-weight="700" text-anchor="middle">SPK-</text>
+      <circle cx="166" cy="454" r="6" fill="#14b8a6" stroke="#fff" stroke-width="1.5" />
+
+      <!-- 3. Speaker -->
+      <rect x="36" y="512" width="184" height="122" rx="10" fill="#1f2937" stroke="#64748b" stroke-width="2" />
+      <circle cx="128" cy="576" r="36" fill="#0f172a" stroke="#94a3b8" stroke-width="2" />
+      <circle cx="128" cy="576" r="14" fill="#334155" stroke="#cbd5e1" stroke-width="1.5" />
+      <text x="128" y="628" fill="#f8fafc" font-size="13" font-weight="700" text-anchor="middle">LOA 8 Ω (≤ 3 W)</text>
+      <circle cx="86"  cy="512" r="5" fill="#fb7185" stroke="#fff" stroke-width="1.5" />
+      <circle cx="166" cy="512" r="5" fill="#14b8a6" stroke="#fff" stroke-width="1.5" />
+      <text x="72"  y="532" fill="#fda4af" font-size="12" font-weight="700">+</text>
+      <text x="176" y="532" fill="#5eead4" font-size="12" font-weight="700">−</text>
+
+      <!-- 4. Basys 3 -->
+      <rect x="386" y="20" width="388" height="404" rx="12" fill="#064e3b" stroke="#10b981" stroke-width="2.5" />
+      <rect x="520" y="12" width="120" height="22" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="1.5" />
+      <text x="580" y="27" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">USB → LAPTOP</text>
+      <text x="580" y="56" fill="#ecfdf5" font-size="16" font-weight="800" text-anchor="middle">DIGILENT BASYS 3</text>
+      <text x="580" y="73" fill="#a7f3d0" font-size="12" text-anchor="middle">Artix-7 XC7A35T · 100 MHz · UART 2 Mbaud</text>
+
+      <rect x="386" y="52" width="118" height="162" rx="6" fill="#022c22" stroke="#34d399" stroke-width="1.2" />
+      <text x="445" y="47" fill="#6ee7b7" font-size="12" font-weight="700" text-anchor="middle">PMOD JA (TRÊN)</text>
+      <g font-size="12" font-family="monospace" font-weight="700">
+        <circle cx="386" cy="66"  r="5" fill="#f97316" stroke="#fff" stroke-width="1.5" /><text x="398" y="70"  fill="#fdba74">JA6 3.3V</text>
+        <circle cx="386" cy="92"  r="5" fill="#475569" stroke="#fff" stroke-width="1.5" /><text x="398" y="96"  fill="#cbd5e1">JA5 GND</text>
+        <circle cx="386" cy="118" r="5" fill="#a855f7" stroke="#fff" stroke-width="1.5" /><text x="398" y="122" fill="#d8b4fe">JA4 G2</text>
+        <circle cx="386" cy="144" r="5" fill="#22c55e" stroke="#fff" stroke-width="1.5" /><text x="398" y="148" fill="#86efac">JA3 J2</text>
+        <circle cx="386" cy="170" r="5" fill="#06b6d4" stroke="#fff" stroke-width="1.5" /><text x="398" y="174" fill="#67e8f9">JA2 L2</text>
+        <circle cx="386" cy="196" r="5" fill="#eab308" stroke="#fff" stroke-width="1.5" /><text x="398" y="200" fill="#fde047">JA1 J1</text>
+      </g>
+
+      <rect x="386" y="242" width="118" height="166" rx="6" fill="#022c22" stroke="#34d399" stroke-width="1.2" />
+      <text x="445" y="236" fill="#6ee7b7" font-size="12" font-weight="700" text-anchor="middle">PMOD JA (DƯỚI)</text>
+      <g font-size="12" font-family="monospace" font-weight="700">
+        <circle cx="386" cy="260" r="5" fill="#eab308" stroke="#fff" stroke-width="1.5" /><text x="398" y="264" fill="#fde047">JA7 H1</text>
+        <circle cx="386" cy="286" r="5" fill="#06b6d4" stroke="#fff" stroke-width="1.5" /><text x="398" y="290" fill="#67e8f9">JA8 K2</text>
+        <circle cx="386" cy="312" r="5" fill="#3b82f6" stroke="#fff" stroke-width="1.5" /><text x="398" y="316" fill="#93c5fd">JA9 H2</text>
+        <circle cx="386" cy="338" r="5" fill="#ec4899" stroke="#fff" stroke-width="1.5" /><text x="398" y="342" fill="#f9a8d4">JA10 G3</text>
+        <circle cx="386" cy="364" r="5" fill="#475569" stroke="#fff" stroke-width="1.5" /><text x="398" y="368" fill="#cbd5e1">JA11 GND</text>
+        <circle cx="386" cy="392" r="5" fill="#dc2626" stroke="#fff" stroke-width="1.5" /><text x="398" y="396" fill="#fca5a5">JA12 ✕</text>
+      </g>
+      <rect x="466" y="381" width="90" height="20" rx="4" fill="#7f1d1d" stroke="#ef4444" stroke-width="1" />
+      <text x="511" y="395" fill="#fecaca" font-size="12" font-weight="700" text-anchor="middle">ĐỂ TRỐNG</text>
+
+      <rect x="656" y="92" width="118" height="126" rx="6" fill="#022c22" stroke="#34d399" stroke-width="1.2" />
+      <text x="715" y="86" fill="#6ee7b7" font-size="12" font-weight="700" text-anchor="middle">PMOD JB (TRÊN)</text>
+      <g font-size="12" font-family="monospace" font-weight="700" text-anchor="end">
+        <text x="762" y="114" fill="#fdba74">3.3V JB6</text><circle cx="774" cy="110" r="5" fill="#f97316" stroke="#fff" stroke-width="1.5" />
+        <text x="762" y="144" fill="#cbd5e1">GND JB5</text> <circle cx="774" cy="140" r="5" fill="#475569" stroke="#fff" stroke-width="1.5" />
+        <text x="762" y="174" fill="#6ee7b7">A16 JB2</text> <circle cx="774" cy="170" r="5" fill="#10b981" stroke="#fff" stroke-width="1.5" />
+        <text x="762" y="204" fill="#fcd34d">A14 JB1</text> <circle cx="774" cy="200" r="5" fill="#f59e0b" stroke="#fff" stroke-width="1.5" />
+      </g>
+
+      <rect x="524" y="102" width="114" height="44" rx="6" fill="#0f172a" stroke="#334155" />
+      <text x="581" y="131" fill="#ef4444" font-size="22" font-family="monospace" font-weight="800" text-anchor="middle">rEdy</text>
+      <g fill="#1e293b" stroke="#94a3b8" stroke-width="1.2" font-size="12" font-weight="700" text-anchor="middle">
+        <rect x="562" y="164" width="38" height="24" rx="4" /><text x="581" y="180" fill="#f8fafc" stroke="none">U</text>
+        <rect x="562" y="194" width="38" height="24" rx="4" /><text x="581" y="210" fill="#fde047" stroke="none">C</text>
+        <rect x="562" y="224" width="38" height="24" rx="4" /><text x="581" y="240" fill="#f8fafc" stroke="none">D</text>
+        <rect x="518" y="194" width="38" height="24" rx="4" /><text x="537" y="210" fill="#f8fafc" stroke="none">L</text>
+        <rect x="606" y="194" width="38" height="24" rx="4" /><text x="625" y="210" fill="#f8fafc" stroke="none">R</text>
+      </g>
+      <text x="581" y="268" fill="#a7f3d0" font-size="12" text-anchor="middle">U=Nói · C=Reset · R=Phát lại</text>
+      <rect x="520" y="284" width="236" height="44" rx="6" fill="#022c22" stroke="#10b981" stroke-width="1" />
+      <text x="638" y="302" fill="#a7f3d0" font-size="12" text-anchor="middle">LED15=LCD OK · LED7=Ghi âm</text>
+      <text x="638" y="319" fill="#6ee7b7" font-size="12" text-anchor="middle">LED0..6=Mic VU · LED8..14=Loa VU</text>
+      <rect x="520" y="338" width="236" height="36" rx="6" fill="#0f172a" stroke="#475569" stroke-width="1" />
+      <text x="638" y="361" fill="#e2e8f0" font-size="12" font-family="monospace" text-anchor="middle">SW0:L/R · SW1:VAD · SW2:Dir · SW3:NR</text>
+
+      <!-- 5. Breadboard -->
+      <rect x="386" y="468" width="388" height="166" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="2" />
+      <text x="580" y="490" fill="#0f172a" font-size="14" font-weight="800" text-anchor="middle">BREADBOARD — CHIA NGUỒN &amp; MASS CHUNG</text>
+      <rect x="406" y="502" width="348" height="44" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="2" />
+      <text x="418" y="519" fill="#1e3a8a" font-size="12" font-weight="800">HÀNG GND CHUNG (−) — 3 DÂY CẮM CÙNG 1 HÀNG:</text>
+      <g fill="#334155">
+        <circle cx="446" cy="534" r="5.5" fill="#475569" stroke="#1e3a8a" stroke-width="1.5" />
+        <circle cx="486" cy="534" r="4" />
+        <circle cx="536" cy="534" r="5.5" fill="#475569" stroke="#1e3a8a" stroke-width="1.5" />
+        <circle cx="586" cy="534" r="4" />
+        <circle cx="636" cy="534" r="4" />
+        <circle cx="706" cy="534" r="5.5" fill="#475569" stroke="#1e3a8a" stroke-width="1.5" />
+      </g>
+      <text x="446" y="558" fill="#334155" font-size="12" font-weight="700" text-anchor="middle">Ampli</text>
+      <text x="536" y="558" fill="#334155" font-size="12" font-weight="700" text-anchor="middle">Basys JA11</text>
+      <text x="706" y="558" fill="#334155" font-size="12" font-weight="700" text-anchor="middle">Nguồn 5V (−)</text>
+
+      <rect x="406" y="572" width="348" height="48" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
+      <text x="418" y="590" fill="#991b1b" font-size="12" font-weight="800">HÀNG +5V RỜI (+) — CHỈ CẤP CHO MAX98357A VIN:</text>
+      <g fill="#b91c1c">
+        <circle cx="446" cy="606" r="5.5" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.5" />
+        <circle cx="510" cy="606" r="4" opacity="0.45" />
+        <circle cx="574" cy="606" r="4" opacity="0.45" />
+        <circle cx="638" cy="606" r="4" opacity="0.45" />
+        <circle cx="706" cy="606" r="5.5" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.5" />
+      </g>
+
+      <!-- 6. LCD1602 -->
+      <rect x="884" y="44" width="256" height="236" rx="10" fill="#14532d" stroke="#22c55e" stroke-width="2" />
+      <text x="1012" y="68" fill="#f0fdf4" font-size="14" font-weight="700" text-anchor="middle">LCD1602 3.3V + I2C</text>
+      <rect x="908" y="82" width="214" height="62" rx="6" fill="#365314" stroke="#84cc16" stroke-width="2" />
+      <text x="918" y="106" fill="#d9f99d" font-size="13" font-family="monospace" font-weight="700">VoiceBridge 2026</text>
+      <text x="918" y="128" fill="#d9f99d" font-size="13" font-family="monospace" font-weight="700">Ready - Basys 3 </text>
+      <rect x="944" y="158" width="180" height="106" rx="6" fill="#052e16" stroke="#4ade80" stroke-width="1" />
+      <text x="954" y="178" fill="#bbf7d0" font-size="12" font-weight="700">Module PCF8574:</text>
+      <text x="954" y="196" fill="#86efac" font-size="12">Tự dò 0x27 → 0x3F</text>
+      <text x="954" y="216" fill="#fde047" font-size="12" font-weight="700">Mẹo chỉnh chữ:</text>
+      <text x="954" y="234" fill="#fef08a" font-size="12">Xoay biến trở xanh mặt</text>
+      <text x="954" y="250" fill="#fef08a" font-size="12">sau nếu màn trắng/mờ</text>
+      <g font-size="12" font-family="monospace" font-weight="700">
+        <circle cx="884" cy="110" r="5" fill="#f97316" stroke="#fff" stroke-width="1.5" /><text x="896" y="114" fill="#fdba74">VCC</text>
+        <circle cx="884" cy="140" r="5" fill="#475569" stroke="#fff" stroke-width="1.5" /><text x="896" y="144" fill="#cbd5e1">GND</text>
+        <circle cx="884" cy="170" r="5" fill="#10b981" stroke="#fff" stroke-width="1.5" /><text x="896" y="174" fill="#6ee7b7">SDA</text>
+        <circle cx="884" cy="200" r="5" fill="#f59e0b" stroke="#fff" stroke-width="1.5" /><text x="896" y="204" fill="#fcd34d">SCL</text>
+      </g>
+
+      <!-- 7. PSU -->
+      <rect x="884" y="458" width="256" height="176" rx="10" fill="#1e293b" stroke="#ef4444" stroke-width="2" />
+      <text x="1012" y="484" fill="#f8fafc" font-size="14" font-weight="700" text-anchor="middle">NGUỒN 5V RỜI (LAB)</text>
+      <rect x="946" y="496" width="176" height="44" rx="6" fill="#020617" stroke="#475569" />
+      <text x="1034" y="525" fill="#22c55e" font-size="20" font-family="monospace" font-weight="800" text-anchor="middle">5.00 V · 1.5 A</text>
+      <text x="946" y="564" fill="#fca5a5" font-size="12" font-weight="700">Chỉnh đúng 5.0V trước</text>
+      <text x="946" y="582" fill="#cbd5e1" font-size="12">khi cấp điện vào mạch.</text>
+      <text x="946" y="600" fill="#cbd5e1" font-size="12">Không dùng Pmod 3.3V</text>
+      <text x="946" y="616" fill="#cbd5e1" font-size="12">để nuôi ampli loa!</text>
+      <circle cx="884" cy="534" r="6" fill="#475569" stroke="#fff" stroke-width="1.5" />
+      <text x="898" y="538" fill="#cbd5e1" font-size="12" font-family="monospace" font-weight="700">GND(−)</text>
+      <circle cx="884" cy="606" r="6" fill="#ef4444" stroke="#fff" stroke-width="1.5" />
+      <text x="898" y="610" fill="#fca5a5" font-size="12" font-family="monospace" font-weight="700">+5V(+)</text>
+
+      <g id="wiresLayer"></g>
+    </svg>
+  </div>
+
+  <div class="card">
+    <div class="banner" style="border-bottom:1px solid var(--border)">
+      <strong>Bảng danh sách 21 dây (bấm để soi trên hình · tích ô khi đã cắm xong)</strong>
+      <span class="muted">Cắt điện trước khi cắm dây</span>
+    </div>
+    <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr><th>OK</th><th>Màu</th><th>Nhóm</th><th>Đầu A</th><th>Đầu B</th><th>Ghi chú kỹ thuật</th></tr>
+        </thead>
+        <tbody id="wireTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+const WIRES = [
+  { id: "w1",  group: "mic", pwr: true,  color: "#f97316", from: "Basys 3 JA6 (3.3V)", to: "INMP441 VDD", note: "Cấp nguồn 3.3V cho micro (tuyệt đối không cấp 5V)", d: "M 386 66 L 256 66" },
+  { id: "w2",  group: "mic", pwr: true,  color: "#64748b", from: "Basys 3 JA5 (GND)",  to: "INMP441 GND", note: "Mass cho micro INMP441", d: "M 386 92 L 256 92" },
+  { id: "w3",  group: "mic", pwr: false, color: "#a855f7", from: "Basys 3 JA4 (G2)",   to: "INMP441 L/R", note: "Chọn kênh Trái/Phải qua SW0 (0=Trái, 1=Phải)", d: "M 386 118 L 256 118" },
+  { id: "w4",  group: "mic", pwr: false, color: "#22c55e", from: "Basys 3 JA3 (J2)",   to: "INMP441 SD",  note: "Dữ liệu âm thanh I2S từ mic vào FPGA (có PULLDOWN)", d: "M 386 144 L 256 144" },
+  { id: "w5",  group: "mic", pwr: false, color: "#06b6d4", from: "Basys 3 JA2 (L2)",   to: "INMP441 WS",  note: "Word Select 48.828 kHz (đấu nhầm SCK sẽ làm LED0..6 sáng hết)", d: "M 386 170 L 256 170" },
+  { id: "w6",  group: "mic", pwr: false, color: "#eab308", from: "Basys 3 JA1 (J1)",   to: "INMP441 SCK", note: "Xung clock I2S 3.125 MHz do FPGA phát", d: "M 386 196 L 256 196" },
+  { id: "w7",  group: "amp", pwr: false, color: "#eab308", from: "Basys 3 JA7 (H1)",   to: "MAX98357A BCLK", note: "Clock I2S 3.125 MHz (chung xung với SCK mic)", d: "M 386 260 L 256 260" },
+  { id: "w8",  group: "amp", pwr: false, color: "#06b6d4", from: "Basys 3 JA8 (K2)",   to: "MAX98357A LRC",  note: "Word Select 48.828 kHz (chung xung với WS mic)", d: "M 386 286 L 256 286" },
+  { id: "w9",  group: "amp", pwr: false, color: "#3b82f6", from: "Basys 3 JA9 (H2)",   to: "MAX98357A DIN",  note: "Dữ liệu âm thanh I2S từ FPGA phát ra loa", d: "M 386 312 L 256 312" },
+  { id: "w10", group: "amp", pwr: false, color: "#ec4899", from: "Basys 3 JA10 (G3)",  to: "MAX98357A SD",   note: "Chân bật ampli (FPGA kéo lên 1 khi hoạt động)", d: "M 386 338 L 256 338" },
+  { id: "w11", group: "amp", pwr: true,  color: "#64748b", from: "Basys 3 JA11 (GND)", to: "Breadboard GND chung", note: "BẮT BUỘC nối chung mass giữa Basys 3, MAX98357A và nguồn 5V!", d: "M 386 364 L 352 364 L 352 448 L 536 448 L 536 534" },
+  { id: "w12", group: "amp", pwr: true,  color: "#64748b", from: "MAX98357A GND",      to: "Breadboard GND chung", note: "Cắm cùng hàng GND chung với JA11 và cực âm nguồn 5V", d: "M 256 364 L 326 364 L 326 534 L 446 534" },
+  { id: "w13", group: "amp", pwr: true,  color: "#ef4444", from: "Breadboard +5V rời", to: "MAX98357A VIN", note: "CHỈ lấy từ nguồn 5V rời! Để trống JA12 trên Basys 3.", d: "M 446 606 L 302 606 L 302 392 L 256 392" },
+  { id: "w14", group: "amp", pwr: true,  color: "#ef4444", from: "Nguồn 5V rời (+5V)", to: "Breadboard +5V rời", note: "Chỉnh nguồn lab đúng 5.0V trước khi bật output", d: "M 884 606 L 706 606" },
+  { id: "w15", group: "amp", pwr: true,  color: "#64748b", from: "Nguồn 5V rời (GND −)", to: "Breadboard GND chung", note: "Nối cực âm nguồn 5V chung hàng mass với JA11 & MAX98357A", d: "M 884 534 L 706 534" },
+  { id: "w16", group: "amp", pwr: false, color: "#fb7185", from: "MAX98357A SPK+",     to: "Loa 8 Ω (+)", note: "Nối thẳng ra loa, KHÔNG nối dây loa xuống GND", d: "M 86 454 L 86 512" },
+  { id: "w17", group: "amp", pwr: false, color: "#14b8a6", from: "MAX98357A SPK−",     to: "Loa 8 Ω (−)", note: "Nối thẳng ra loa (ngõ ra Class-D cầu H)", d: "M 166 454 L 166 512" },
+  { id: "w18", group: "lcd", pwr: true,  color: "#f97316", from: "Basys 3 JB6 (3.3V)", to: "LCD I2C VCC", note: "LCD bản 3.3V nối thẳng Pmod JB6, không cần chuyển mức", d: "M 774 110 L 884 110" },
+  { id: "w19", group: "lcd", pwr: true,  color: "#64748b", from: "Basys 3 JB5 (GND)",  to: "LCD I2C GND", note: "Mass cho LCD1602 I2C", d: "M 774 140 L 884 140" },
+  { id: "w20", group: "lcd", pwr: false, color: "#10b981", from: "Basys 3 JB2 (A16)",  to: "LCD I2C SDA", note: "Dữ liệu I2C (đã bật PULLUP trong FPGA)", d: "M 774 170 L 884 170" },
+  { id: "w21", group: "lcd", pwr: false, color: "#f59e0b", from: "Basys 3 JB1 (A14)",  to: "LCD I2C SCL", note: "Xung clock I2C 100 kHz (tự dò 0x27 / 0x3F)", d: "M 774 200 L 884 200" }
+];
+const GROUP_LABELS = { mic: "Micro", amp: "Ampli/Loa/5V", lcd: "LCD1602" };
+let currentGroup = "all", pinnedWire = null, hoveredWire = null;
+const checked = new Set();
+const wiresLayer = document.getElementById("wiresLayer");
+const tbody = document.getElementById("wireTableBody");
+const progressBadge = document.getElementById("progressBadge");
+const infoSwatch = document.getElementById("infoSwatch");
+const infoTitle = document.getElementById("infoTitle");
+const infoNote = document.getElementById("infoNote");
+
+function matchesGroup(w) { return currentGroup === "all" ? true : currentGroup === "pwr" ? w.pwr : w.group === currentGroup; }
+
+function renderAll() {
+  wiresLayer.innerHTML = "";
+  tbody.innerHTML = "";
+  const activeId = hoveredWire || pinnedWire;
+  WIRES.forEach((w) => {
+    const visible = matchesGroup(w);
+    const isActive = activeId === w.id;
+    const dimmed = activeId ? !isActive : !visible;
+
+    const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    const halo = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    halo.setAttribute("d", w.d);
+    halo.setAttribute("class", "wire-path" + (dimmed ? " wire-dim" : ""));
+    halo.setAttribute("stroke", "#020617");
+    halo.setAttribute("stroke-opacity", "0.7");
+    halo.setAttribute("stroke-width", isActive ? "9" : "6");
+
+    const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    p.setAttribute("d", w.d);
+    p.setAttribute("stroke", w.color);
+    p.setAttribute("stroke-width", isActive ? "5.5" : "3.5");
+    p.setAttribute("class", "wire-path" + (dimmed ? " wire-dim" : "") + (isActive ? " wire-active" : ""));
+
+    const hit = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    hit.setAttribute("d", w.d);
+    hit.setAttribute("class", "wire-hit");
+    hit.addEventListener("mouseenter", () => { hoveredWire = w.id; renderAll(); });
+    hit.addEventListener("mouseleave", () => { hoveredWire = null; renderAll(); });
+    hit.addEventListener("click", () => { pinnedWire = (pinnedWire === w.id ? null : w.id); renderAll(); });
+
+    g.appendChild(halo); g.appendChild(p); g.appendChild(hit);
+    wiresLayer.appendChild(g);
+
+    if (!visible) return;
+    const tr = document.createElement("tr");
+    tr.className = "row-wire" + (isActive ? " row-active" : "");
+    tr.addEventListener("mouseenter", () => { hoveredWire = w.id; renderAll(); });
+    tr.addEventListener("mouseleave", () => { hoveredWire = null; renderAll(); });
+    tr.addEventListener("click", (ev) => { if (ev.target.tagName !== "INPUT") { pinnedWire = (pinnedWire === w.id ? null : w.id); renderAll(); } });
+    tr.innerHTML = `<td><input type="checkbox" ${checked.has(w.id) ? "checked" : ""} /></td>
+      <td><span class="swatch" style="background:${w.color}"></span></td>
+      <td>${GROUP_LABELS[w.group]}</td>
+      <td class="mono">${w.from}</td><td class="mono">${w.to}</td>
+      <td class="muted">${w.note}</td>`;
+    tr.querySelector("input").addEventListener("change", (ev) => {
+      if (ev.target.checked) checked.add(w.id); else checked.delete(w.id);
+      progressBadge.textContent = `${checked.size} / ${WIRES.length} dây đã cắm`;
+    });
+    tbody.appendChild(tr);
+  });
+
+  const w = WIRES.find((x) => x.id === activeId);
+  if (w) {
+    infoSwatch.style.background = w.color;
+    infoTitle.textContent = `${w.from}  →  ${w.to}`;
+    infoNote.textContent = w.note;
+  } else {
+    infoSwatch.style.background = "#ef4444";
+    infoTitle.textContent = "Bấm hoặc rê chuột vào bất kỳ dây nào để soi chính xác 2 đầu cắm.";
+    infoNote.textContent = "NHẮC AN TOÀN: JA12 để trống · +5V chỉ vào MAX98357A VIN · Nối chung GND (JA11 + Ampli + Nguồn 5V).";
+  }
+  progressBadge.textContent = `${checked.size} / ${WIRES.length} dây đã cắm`;
+}
+
+document.querySelectorAll(".flt-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    currentGroup = btn.dataset.group; pinnedWire = null;
+    document.querySelectorAll(".flt-btn").forEach((b) => b.classList.toggle("active", b === btn));
+    renderAll();
+  });
+});
+document.getElementById("btnResetChecks").addEventListener("click", () => { checked.clear(); pinnedWire = null; renderAll(); });
+renderAll();
+</script>
+</body>
+</html>
