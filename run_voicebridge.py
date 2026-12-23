@@ -27,6 +27,7 @@ def main() -> None:
     ap.add_argument("--mode", choices=["ptt", "vad"], default="ptt")
     ap.add_argument("--stt", choices=["auto", "google", "whisper"], default="auto")
     ap.add_argument("--translate", choices=["argos", "mymemory", "auto"], default="argos")
+    ap.add_argument("--tts", choices=["auto", "pyttsx3", "google_tts", "fish_audio"], default="auto")
     ap.add_argument("--preload-whisper", action="store_true")
     args = ap.parse_args()
 
@@ -39,6 +40,7 @@ def main() -> None:
         mode=args.mode,
         stt_engine=args.stt,
         translate_engine=args.translate,
+        tts_engine=args.tts,
         preload_whisper=args.preload_whisper,
     )
     app = create_app(settings)

@@ -84,6 +84,16 @@ def create_app(settings: Settings) -> FastAPI:
         ok = engine.replay_last()
         return {"ok": ok}
 
+    @app.post("/api/record/start")
+    async def record_start():
+        engine.start_manual_record()
+        return {"ok": True, "recording": True}
+
+    @app.post("/api/record/stop")
+    async def record_stop():
+        engine.stop_manual_record()
+        return {"ok": True, "recording": False}
+
     @app.post("/api/test-lcd")
     async def test_lcd(req: LcdRequest):
         engine.test_lcd(req.line0, req.line1)

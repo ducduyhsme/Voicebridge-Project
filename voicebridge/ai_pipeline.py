@@ -14,7 +14,7 @@ import requests
 import speech_recognition as sr
 
 from .config import Settings, TMP_DIR
-from .dsp import FS_FPGA_INT, FS_STT, pcm16_to_mp3_bytes, resample_pcm16
+from .dsp import FS_FPGA_INT, FS_STT, decode_audio_to_fpga_pcm16, pcm16_to_mp3_bytes, resample_pcm16
 
 
 @dataclass
@@ -120,8 +120,34 @@ def _split_for_mymemory(text: str, max_bytes: int = 440) -> list[str]:
     return chunks
 
 
+def _split_for_google_tts(text: str, max_chars: int = 180) -> list[str]:
+    text = " ".join(text.strip().split())
+    if len(text) <= max_chars:
+        return [text]
+    words = text.split(" ")
+    chunks: list[str] = []
+    cur = ""
+    for w in words:
+        while len(w) > max_chars:
+            if cur:
+                chunks.append(cur)
+                cur = ""
+            chunks.append(w[:max_chars])
+            w = w[max_chars:]
+        cand = f"{cur} {w}".strip() if cur else w
+        if len(cand) <= max_chars:
+            cur = cand
+        else:
+            if cur:
+                chunks.append(cur)
+            cur = w
+    if cur:
+        chunks.append(cur)
+    return chunks
+
+
 class AIPipeline:
-    """STT (Google / faster-whisper) -> Translate (Argos / MyMemory) -> TTS (SAPI5)."""
+    """STT (Google / faster-whisper) -> Translate (Argos / MyMemory) -> TTS (SAPI5 / Google TTS / Fish Audio)."""
 
     def __init__(self, settings: Settings) -> None:
         self.settings = settings
@@ -130,8 +156,28 @@ class AIPipeline:
         self._whisper_lock = threading.Lock()
         self._whisper_model = None
         self._tts = _SapiTtsWorker()
+        self._sapi_has_vi = self._detect_sapi_vietnamese()
         self.argos_ready = False
         self.whisper_ready = False
+
+    @staticmethod
+    def _detect_sapi_vietnamese() -> bool:
+        try:
+            import winreg
+
+            with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, r"SOFTWARE\Microsoft\Speech\Voices\Tokens") as key:
+                i = 0
+                while True:
+                    try:
+                        name = winreg.EnumKey(key, i)
+                        i += 1
+                        if "vivn" in name.lower() or "vi-vn" in name.lower() or "vietnam" in name.lower():
+                            return True
+                    except OSError:
+                        break
+        except Exception:
+            pass
+        return False
 
     def preload_argos(self) -> None:
         """Load and warm up Argos vi->en and en->vi models (~34 ms per call after warm-up)."""
@@ -247,7 +293,35 @@ class AIPipeline:
         return " ".join(out_parts)
 
     # ---- TTS ----
-    def synthesize_to_fpga(self, text: str, save_mp3: bool = True) -> Tuple[np.ndarray, Optional[str], float, float]:
+    def _tts_fish_audio(self, text: str, timeout: float = 12.0) -> bytes:
+        api_key = self.settings.fish_audio_api_key
+        if not api_key:
+            raise RuntimeError("Missing FISH_AUDIO_API_KEY in .env")
+        headers = {
+            "Authorization": f"Bearer {api_key}",
+            "Content-Type": "application/json",
+            "model": self.settings.fish_audio_model or "s3-pro",
+        }
+        payload: Dict[str, object] = {
+            "text": text,
+            "format": "mp3",
+            "latency": "balanced",
+        }
+        if self.settings.fish_audio_reference_id:
+            payload["reference_id"] = self.settings.fish_audio_reference_id
+        resp = requests.post(
+            "https://api.fish.audio/v1/tts",
+            headers=headers,
+            json=payload,
+            timeout=timeout,
+        )
+        if resp.status_code != 200:
+            raise RuntimeError(f"Fish Audio HTTP {resp.status_code}: {resp.text[:160]}")
+        if not resp.content:
+            raise RuntimeError("Fish Audio returned empty audio")
+        return resp.content
+
+    def _synthesize_pyttsx3(self, text: str, save_mp3: bool) -> Tuple[np.ndarray, Optional[str], float, float]:
         t0 = time.perf_counter()
         pcm_native, native_sr = self._tts.synthesize(
             text=text,
@@ -269,6 +343,99 @@ class AIPipeline:
                 f.write(mp3_bytes)
         return pcm_48k, mp3_name, round(tts_ms, 1), round(resample_ms, 1)
 
+    def _synthesize_fish_audio(self, text: str, save_mp3: bool) -> Tuple[np.ndarray, Optional[str], float, float]:
+        t0 = time.perf_counter()
+        mp3_bytes = self._tts_fish_audio(text)
+        tts_ms = (time.perf_counter() - t0) * 1000.0
+
+        t1 = time.perf_counter()
+        pcm_48k = decode_audio_to_fpga_pcm16(mp3_bytes)
+        resample_ms = (time.perf_counter() - t1) * 1000.0
+
+        mp3_name = None
+        if save_mp3 and mp3_bytes:
+            os.makedirs(self.settings.recordings_dir, exist_ok=True)
+            mp3_name = f"vb_{int(time.time() * 1000)}.mp3"
+            with open(os.path.join(self.settings.recordings_dir, mp3_name), "wb") as f:
+                f.write(mp3_bytes)
+        return pcm_48k, mp3_name, round(tts_ms, 1), round(resample_ms, 1)
+
+    def _tts_google(self, text: str, language: str = "vi", timeout: float = 8.0) -> Tuple[np.ndarray, bytes]:
+        lang = "vi" if language.lower().startswith("vi") else "en"
+        chunks = _split_for_google_tts(text, max_chars=180)
+        pcm_parts = []
+        mp3_parts = []
+        for ch in chunks:
+            resp = requests.get(
+                "https://translate.google.com/translate_tts",
+                params={"ie": "UTF-8", "client": "tw-ob", "tl": lang, "q": ch},
+                headers={"User-Agent": "Mozilla/5.0"},
+                timeout=timeout,
+            )
+            if resp.status_code != 200 or not resp.content:
+                raise RuntimeError(f"Google TTS HTTP {resp.status_code}")
+            mp3_parts.append(resp.content)
+            pcm_parts.append(decode_audio_to_fpga_pcm16(resp.content))
+        pcm_48k = np.concatenate(pcm_parts).astype(np.int16, copy=False) if pcm_parts else np.zeros(0, dtype=np.int16)
+        return pcm_48k, b"".join(mp3_parts)
+
+    def _synthesize_google_tts(
+        self,
+        text: str,
+        language: str,
+        save_mp3: bool,
+    ) -> Tuple[np.ndarray, Optional[str], float, float]:
+        t0 = time.perf_counter()
+        pcm_48k, mp3_bytes = self._tts_google(text, language=language)
+        total_ms = (time.perf_counter() - t0) * 1000.0
+
+        mp3_name = None
+        if save_mp3 and mp3_bytes:
+            os.makedirs(self.settings.recordings_dir, exist_ok=True)
+            mp3_name = f"vb_{int(time.time() * 1000)}.mp3"
+            with open(os.path.join(self.settings.recordings_dir, mp3_name), "wb") as f:
+                f.write(mp3_bytes)
+        return pcm_48k, mp3_name, round(total_ms, 1), 0.0
+
+    def synthesize_to_fpga(
+        self,
+        text: str,
+        save_mp3: bool = True,
+        engine: Optional[str] = None,
+        language: str = "en",
+    ) -> Tuple[np.ndarray, Optional[str], float, float, str]:
+        eng = engine or self.settings.tts_engine
+        is_vi = language.lower().startswith("vi")
+
+        if eng == "google_tts":
+            pcm_48k, mp3_name, tts_ms, res_ms = self._synthesize_google_tts(text, language, save_mp3)
+            return pcm_48k, mp3_name, tts_ms, res_ms, f"google_tts({ 'vi' if is_vi else 'en' })"
+
+        if eng == "fish_audio":
+            pcm_48k, mp3_name, tts_ms, res_ms = self._synthesize_fish_audio(text, save_mp3)
+            return pcm_48k, mp3_name, tts_ms, res_ms, "fish_audio"
+
+        if eng == "pyttsx3":
+            # Windows machine has no Vietnamese SAPI5 voice: route VI automatically to Google TTS
+            if is_vi and not self._sapi_has_vi:
+                pcm_48k, mp3_name, tts_ms, res_ms = self._synthesize_google_tts(text, "vi", save_mp3)
+                return pcm_48k, mp3_name, tts_ms, res_ms, "google_tts(vi-auto)"
+            pcm_48k, mp3_name, tts_ms, res_ms = self._synthesize_pyttsx3(text, save_mp3)
+            return pcm_48k, mp3_name, tts_ms, res_ms, "pyttsx3"
+
+        # "auto": Fish Audio (if key configured) -> Google TTS for VI (or EN fallback) -> pyttsx3 for EN
+        if self.settings.fish_audio_api_key:
+            try:
+                pcm_48k, mp3_name, tts_ms, res_ms = self._synthesize_fish_audio(text, save_mp3)
+                return pcm_48k, mp3_name, tts_ms, res_ms, "fish_audio"
+            except Exception:
+                pass
+        if is_vi and not self._sapi_has_vi:
+            pcm_48k, mp3_name, tts_ms, res_ms = self._synthesize_google_tts(text, "vi", save_mp3)
+            return pcm_48k, mp3_name, tts_ms, res_ms, "google_tts(vi)"
+        pcm_48k, mp3_name, tts_ms, res_ms = self._synthesize_pyttsx3(text, save_mp3)
+        return pcm_48k, mp3_name, tts_ms, res_ms, "pyttsx3"
+
     # ---- Full Pipeline ----
     def run_full_pipeline(self, pcm16_16k: np.ndarray, direction: Optional[str] = None) -> PipelineResult:
         t_start = time.perf_counter()
@@ -283,7 +450,9 @@ class AIPipeline:
         dst_text, tr_used = self.translate(src_text, src=src_lang, dst=dst_lang)
         tr_ms = (time.perf_counter() - t1) * 1000.0
 
-        pcm_48k, mp3_name, tts_ms, res_ms = self.synthesize_to_fpga(dst_text, save_mp3=True)
+        pcm_48k, mp3_name, tts_ms, res_ms, tts_used = self.synthesize_to_fpga(
+            dst_text, save_mp3=True, language=dst_lang
+        )
         total_ms = (time.perf_counter() - t_start) * 1000.0
 
         return PipelineResult(
@@ -292,7 +461,7 @@ class AIPipeline:
             direction=d,
             stt_engine=stt_used,
             translate_engine=tr_used,
-            tts_engine="pyttsx3",
+            tts_engine=tts_used,
             stt_ms=round(stt_ms, 1),
             translate_ms=round(tr_ms, 1),
             tts_ms=tts_ms,

@@ -42,6 +42,7 @@ class HistoryEntry:
     translated_text: str
     stt_engine: str
     translate_engine: str
+    tts_engine: str
     stt_ms: float
     translate_ms: float
     tts_ms: float
@@ -162,6 +163,7 @@ class VoiceBridgeEngine:
             "type": "snapshot",
             "state": STATE_LABELS.get(self._state, "IDLE"),
             "error": self._last_error,
+            "recording": self._manual_recording,
             "connected": self.fpga.connected,
             "port": self.fpga.port_name,
             "hw": self.fpga.telemetry.to_dict(),
@@ -265,18 +267,26 @@ class VoiceBridgeEngine:
                 "vad_speech": self.vad.in_speech or self._manual_recording,
             })
 
+    def start_manual_record(self) -> None:
+        self._start_manual_record()
+
+    def stop_manual_record(self) -> None:
+        self._stop_manual_record()
+
     def _start_manual_record(self) -> None:
         self._cancel_play.set()
         self.vad.set_muted(True)
         self._manual_chunks = []
         self._manual_recording = True
         self._set_state(STATE_LISTENING)
-        self.lcd.show_static("Listening...", "Release BTNU")
+        self._emit({"type": "recording", "recording": True})
+        self.lcd.show_static("Listening...", "Release / Stop")
 
     def _stop_manual_record(self) -> None:
         if not self._manual_recording:
             return
         self._manual_recording = False
+        self._emit({"type": "recording", "recording": False})
         chunks = self._manual_chunks
         self._manual_chunks = []
         if chunks:
@@ -310,7 +320,9 @@ class VoiceBridgeEngine:
         t0 = time.perf_counter()
         translated, tr_used = self.ai.translate(text, src=src_lang, dst=dst_lang)
         tr_ms = round((time.perf_counter() - t0) * 1000.0, 1)
-        pcm_48k, mp3_name, tts_ms, res_ms = self.ai.synthesize_to_fpga(translated, save_mp3=True)
+        pcm_48k, mp3_name, tts_ms, res_ms, tts_used = self.ai.synthesize_to_fpga(
+            translated, save_mp3=True, language=dst_lang
+        )
         total_ms = round((time.perf_counter() - t0) * 1000.0, 1)
 
         entry = HistoryEntry(
@@ -321,6 +333,7 @@ class VoiceBridgeEngine:
             translated_text=translated,
             stt_engine="text-input",
             translate_engine=tr_used,
+            tts_engine=tts_used,
             stt_ms=0.0,
             translate_ms=tr_ms,
             tts_ms=tts_ms,
@@ -392,6 +405,7 @@ class VoiceBridgeEngine:
             translated_text=res.translated_text,
             stt_engine=res.stt_engine,
             translate_engine=res.translate_engine,
+            tts_engine=res.tts_engine,
             stt_ms=res.stt_ms,
             translate_ms=res.translate_ms,
             tts_ms=res.tts_ms,

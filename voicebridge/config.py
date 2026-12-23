@@ -32,8 +32,8 @@ class Settings:
 
     stt_engine: str = "auto"          # "auto" (Google -> Whisper), "google", "whisper"
     translate_engine: str = "argos"   # "argos" (~34 ms offline), "mymemory", "auto"
-    tts_engine: str = "pyttsx3"       # "pyttsx3" (Windows SAPI5 offline)
-    tts_voice: str = "zira"           # "zira" or "david"
+    tts_engine: str = "auto"          # "auto", "pyttsx3" (auto-routes VI->google_tts), "google_tts", "fish_audio"
+    tts_voice: str = "zira"           # "zira" or "david" (for pyttsx3 English)
     tts_rate: int = 160
 
     direction: str = "vi2en"          # "vi2en" or "en2vi"
@@ -54,17 +54,23 @@ class Settings:
     http_port: int = 8000
     recordings_dir: str = field(default_factory=lambda: os.path.join(BASE_DIR, "recordings"))
     mymemory_email: Optional[str] = field(default_factory=lambda: os.getenv("MYMEMORY_EMAIL") or None)
+    fish_audio_api_key: Optional[str] = field(default_factory=lambda: os.getenv("FISH_AUDIO_API_KEY") or None)
+    fish_audio_model: str = field(default_factory=lambda: os.getenv("FISH_AUDIO_MODEL") or "s3-pro")
+    fish_audio_reference_id: Optional[str] = field(default_factory=lambda: os.getenv("FISH_AUDIO_REFERENCE_ID") or None)
 
     def to_public_dict(self) -> Dict[str, Any]:
         d = asdict(self)
         d.pop("mymemory_email", None)
+        d.pop("fish_audio_api_key", None)
         d["mymemory_email_configured"] = bool(self.mymemory_email)
+        d["fish_audio_configured"] = bool(self.fish_audio_api_key)
         return d
 
     def update_from_dict(self, patch: Dict[str, Any]) -> Dict[str, Any]:
         allowed = {
             "stt_engine": ("auto", "google", "whisper"),
             "translate_engine": ("argos", "mymemory", "auto"),
+            "tts_engine": ("auto", "pyttsx3", "google_tts", "fish_audio"),
             "tts_voice": ("zira", "david"),
             "direction": ("vi2en", "en2vi"),
             "mode": ("ptt", "vad"),
@@ -75,6 +81,12 @@ class Settings:
             if k in allowed and isinstance(v, str) and v in allowed[k]:
                 setattr(self, k, v)
                 updated[k] = v
+            elif k == "fish_audio_model" and isinstance(v, str) and v.strip():
+                self.fish_audio_model = v.strip()
+                updated[k] = self.fish_audio_model
+            elif k == "fish_audio_reference_id" and isinstance(v, str):
+                self.fish_audio_reference_id = v.strip() or None
+                updated[k] = self.fish_audio_reference_id
             elif k == "noise_filter" and isinstance(v, bool):
                 self.noise_filter = v
                 updated[k] = v

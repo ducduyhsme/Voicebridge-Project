@@ -91,6 +91,15 @@
     }
     button:hover { border-color: var(--accent); }
     button.primary { background: #0284c7; border-color: #0ea5e9; color: white; }
+    button.mode-btn.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+    button.rec-btn { min-width: 170px; background: #1e293b; border-color: #38bdf8; color: #e0f2fe; }
+    button.rec-btn.recording { background: #dc2626; border-color: #f87171; color: #fff; }
+    .mode-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 14px; padding: 10px 14px; border-radius: 12px;
+      background: var(--card); border: 1px solid var(--border);
+    }
+    .mode-hint { font-size: 12px; color: var(--muted); }
     .lat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
     .lat-cell { background: #0d1421; border: 1px solid var(--border); border-radius: 8px; padding: 8px; text-align: center; }
     .lat-val { font-size: 18px; font-weight: 700; color: var(--text); }
@@ -116,6 +125,16 @@
       <span id="bAvg" class="badge">Avg 5 câu: -- s</span>
     </div>
   </header>
+
+  <div class="mode-bar">
+    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+      <strong style="font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.6px;">Chế độ hoạt động:</strong>
+      <button id="btnModeVad" class="mode-btn">Tự động (Auto-VAD)</button>
+      <button id="btnModePtt" class="mode-btn">Thủ công (Nút bấm)</button>
+      <span id="modeHint" class="mode-hint">Chọn chế độ bên trái</span>
+    </div>
+    <button id="btnRecord" class="rec-btn">Bắt đầu nói</button>
+  </div>
 
   <div class="grid">
     <div class="card span-8">
@@ -163,7 +182,7 @@ Ready - Basys 3 </div>
 
     <div class="card span-12">
       <h2>Cấu hình &amp; Kiểm tra nhanh</h2>
-      <div class="controls" style="grid-template-columns: repeat(6, minmax(0, 1fr));">
+      <div class="controls" style="grid-template-columns: repeat(4, minmax(0, 1fr));">
         <label>Chế độ
           <select id="cfgMode">
             <option value="ptt">PTT (Nút BTNU/D)</option>
@@ -189,6 +208,17 @@ Ready - Basys 3 </div>
             <option value="auto">Auto (MyMemory &rarr; Argos)</option>
             <option value="mymemory">MyMemory API</option>
           </select>
+        </label>
+        <label>TTS (Giọng đọc)
+          <select id="cfgTts">
+            <option value="auto">Auto (Fish / Google VI / pyttsx3 EN)</option>
+            <option value="google_tts">Google TTS (Tiếng Việt &amp; Anh)</option>
+            <option value="pyttsx3">pyttsx3 (EN Offline · VI tự dùng Google)</option>
+            <option value="fish_audio">Fish Audio API</option>
+          </select>
+        </label>
+        <label>Fish Reference ID (tùy chọn)
+          <input id="cfgFishRef" type="text" placeholder="Để trống = mặc định" />
         </label>
         <label>Lọc nhiễu DSP
           <select id="cfgNr">
@@ -267,18 +297,42 @@ function renderHistory(items) {
     const tr = document.createElement("tr");
     const mp3 = e.mp3_filename ? `<a href="/api/recordings/${encodeURIComponent(e.mp3_filename)}" style="color:var(--accent)">Nghe</a>` : "-";
     tr.innerHTML = `<td>${e.timestamp}</td><td>${e.direction}</td><td>${e.source_text}</td>
-      <td><b>${e.translated_text}</b></td><td>${e.stt_engine} / ${e.translate_engine}</td>
+      <td><b>${e.translated_text}</b></td><td>${e.stt_engine} / ${e.translate_engine} / ${e.tts_engine || "pyttsx3"}</td>
       <td>${(e.total_ms/1000).toFixed(2)} s</td><td>${mp3}</td>`;
     tb.appendChild(tr);
   });
 }
 
+let isRecording = false;
+let currentMode = "ptt";
+
+function syncModeUi(mode) {
+  currentMode = mode || "ptt";
+  $("btnModeVad").classList.toggle("active", currentMode === "vad");
+  $("btnModePtt").classList.toggle("active", currentMode === "ptt");
+  $("modeHint").textContent = currentMode === "vad"
+    ? "Đang bật TỰ ĐỘNG: nói thẳng vào mic INMP441, dừng 0.55s máy tự dịch & phát loa."
+    : "Đang bật THỦ CÔNG: bấm 'Bắt đầu nói' trên Web (hoặc giữ BTNU / bấm BTND trên Basys 3).";
+}
+
+function syncRecordingUi(rec) {
+  isRecording = !!rec;
+  const b = $("btnRecord");
+  b.classList.toggle("recording", isRecording);
+  b.textContent = isRecording ? "Dừng & Dịch ngay" : "Bắt đầu nói";
+}
+
 function syncSettings(s) {
   if (!s) return;
   $("cfgMode").value = s.mode;
+  syncModeUi(s.mode);
   $("cfgDir").value = s.direction;
   $("cfgStt").value = s.stt_engine;
   $("cfgTr").value = s.translate_engine;
+  $("cfgTts").value = s.tts_engine || "pyttsx3";
+  if (document.activeElement !== $("cfgFishRef")) {
+    $("cfgFishRef").value = s.fish_audio_reference_id || "";
+  }
   $("cfgNr").value = String(!!s.noise_filter);
   const pct = Math.round((s.volume || 0.45) * 100);
   $("cfgVol").value = pct;
@@ -300,10 +354,15 @@ async function postJson(url, body) {
 }
 
 function bindConfig() {
+  $("btnModeVad").onclick = () => postJson("/api/config", { mode: "vad" });
+  $("btnModePtt").onclick = () => postJson("/api/config", { mode: "ptt" });
+  $("btnRecord").onclick  = () => postJson(isRecording ? "/api/record/stop" : "/api/record/start");
   $("cfgMode").onchange = (e) => postJson("/api/config", { mode: e.target.value });
   $("cfgDir").onchange  = (e) => postJson("/api/config", { direction: e.target.value });
   $("cfgStt").onchange  = (e) => postJson("/api/config", { stt_engine: e.target.value });
   $("cfgTr").onchange   = (e) => postJson("/api/config", { translate_engine: e.target.value });
+  $("cfgTts").onchange  = (e) => postJson("/api/config", { tts_engine: e.target.value });
+  $("cfgFishRef").onchange = (e) => postJson("/api/config", { fish_audio_reference_id: e.target.value });
   $("cfgNr").onchange   = (e) => postJson("/api/config", { noise_filter: e.target.value === "true" });
   $("cfgVol").oninput   = (e) => { $("volLbl").textContent = e.target.value + "%"; };
   $("cfgVol").onchange  = (e) => postJson("/api/config", { volume: Number(e.target.value) / 100 });
@@ -327,6 +386,7 @@ function connectWs() {
     if (msg.type === "snapshot") {
       updateConn(msg.connected, msg.port);
       updateState(msg.state, msg.error);
+      syncRecordingUi(msg.recording);
       updateLcd(msg.lcd.line0, msg.lcd.line1);
       syncSettings(msg.settings);
       syncHw(msg.hw);
@@ -337,6 +397,8 @@ function connectWs() {
       updateConn(msg.connected, msg.port);
     } else if (msg.type === "status") {
       updateState(msg.state, msg.error);
+    } else if (msg.type === "recording") {
+      syncRecordingUi(msg.recording);
     } else if (msg.type === "lcd") {
       updateLcd(msg.line0, msg.line1);
     } else if (msg.type === "hw") {
