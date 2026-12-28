@@ -1,0 +1,12 @@
+# Generated Vivado-free build outputs, local venv, temp files & compiled binaries
+build/
+tmp/
+toolchain/
+.venv/
+__pycache__/
+*.bit
+*.bin
+*.exe
+*.dll
+*.log
+*.tmp
