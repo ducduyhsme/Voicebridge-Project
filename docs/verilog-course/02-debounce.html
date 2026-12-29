@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài 02 (Nhánh A): Đồng bộ 2 Flip-Flop &amp; Chống rung nút bấm | VoiceBridge 2026</title>
+  <link rel="stylesheet" href="assets/course.css" />
+</head>
+<body data-current-lesson="A1" data-lab-id="lab02">
+  
+    <div class="read-progress" id="readProgress" aria-hidden="true"></div>
+    <header class="site-header">
+      <div class="header-left">
+        <button type="button" class="btn btn-icon mobile-menu-btn" id="mobileMenuBtn" aria-label="Mở danh mục bài học" aria-expanded="false" aria-controls="courseSidebar">Menu</button>
+        <a class="brand-link" href="index.html">
+          <span class="brand-mark" aria-hidden="true">VB</span>
+          <span>Verilog VoiceBridge 2026</span>
+        </a>
+        <span class="header-crumb">/ Bài 02: Chống rung nút bấm (debounce.v)</span>
+      </div>
+      <div class="header-actions">
+        <a class="btn" href="../VERILOG_BRAINSTORM_MAP.html">Sơ đồ Brainstorm</a>
+        <button type="button" class="btn" id="themeToggleBtn" aria-pressed="false">Chế độ Tối</button>
+      </div>
+    </header>
+    
+  <div class="course-shell">
+    
+    <aside class="sidebar" id="courseSidebar" aria-label="Danh mục khóa học Verilog">
+      <div class="sidebar-progress">
+        <div class="sp-row">
+          <span>Tiến độ khóa học</span>
+          <strong id="sidebarProgressText">0 / 13 (0%)</strong>
+        </div>
+        <div class="sp-track"><div class="sp-fill" id="sidebarProgressFill"></div></div>
+      </div>
+      
+      <ul class="nav-list">
+        <li>
+          <a class="nav-link" href="index.html">
+            <span class="nav-num">00</span>
+            <span class="nav-title">Trang chủ Khóa học</span>
+          </a>
+        </li>
+        <li>
+          <a class="nav-link" href="../VERILOG_BRAINSTORM_MAP.html">
+            <span class="nav-num">MAP</span>
+            <span class="nav-title">Bản đồ Cây Brainstorm SVG</span>
+          </a>
+        </li>
+      </ul>
+    
+          <div>
+            <div class="nav-group-label"><span class="nav-branch-dot" style="background:var(--branch-root);"></span>Gốc rễ</div>
+            <ul class="nav-list"><li><a class="nav-link" href="01-goc-re-verilog.html" data-lesson-id="B01"><span class="nav-num">01</span><span class="nav-title">Gốc rễ Verilog &amp; Tư duy FPGA</span><span class="nav-done-mark" aria-label="Đã học xong">✓</span></a></li></ul>
+          </div>
+        
+          <div>
+            <div class="nav-group-label"><span class="nav-branch-dot" style="background:var(--branch-a);"></span>Nhánh A: Giao diện bo</div>
+            <ul class="nav-list"><li><a class="nav-link active" href="02-debounce.html" data-lesson-id="A1"><span class="nav-num">02</span><span class="nav-title">Chống rung nút bấm (debounce.v)</span><span class="nav-done-mark" aria-label="Đã học xong">✓</span></a></li><li><a class="nav-link" href="03-vu-meter.html" data-lesson-id="A2"><span class="nav-num">03</span><span class="nav-title">Thanh LED đo âm lượng (vu_meter.v)</span><span class="nav-done-mark" aria-label="Đã học xong">✓</span></a></li><li><a class="nav-link" href="04-seven-seg-ctrl.html" data-lesson-id="A3"><span class="nav-num">04</span><span class="nav-title">LED 7 đoạn (seven_seg_ctrl.v)</span><span class="nav-done-mark" aria-label="Đã học xong">✓</span></a></li></ul>
+          </div>
+        
+          <div>
+            <div class="nav-group-label"><span class="nav-branch-dot" style="background:var(--branch-b);"></span>Nhánh B: PC UART & FIFO</div>
+            <ul class="nav-list"><li><a class="nav-link" href="05-uart-tx-rx.html" data-lesson-id="B1"><span class="nav-num">05</span><span class="nav-title">Phát &amp; nhận UART (uart_tx/rx.v)</span><span class="nav-done-mark" aria-label="Đã học xong">✓</span></a></li><li><a class="nav-link" href="06-uart-rx-demux.html" data-lesson-id="B2"><span class="nav-num">06</span><span class="nav-title">Tách gói tin UART (uart_rx_demux.v)</span><span class="nav-done-mark" aria-label="Đã học xong">✓</span></a></li><li><a class="nav-link" href="07-audio-player.html" data-lesson-id="B3"><span class="nav-num">07</span><span class="nav-title">Bộ đệm loa FIFO (audio_player.v)</span><span class="nav-done-mark" aria-label="Đã học xong">✓</span></a></li><li><a class="nav-link" href="08-audio-uart-streamer.html" data-lesson-id="B4"><span class="nav-num">08</span><span class="nav-title">Gửi Mic &amp; Arbiter (audio_uart_streamer.v)</span><span class="nav-done-mark" aria-label="Đã học xong">✓</span></a></li></ul>
+          </div>
+        
+          <div>
+            <div class="nav-group-label"><span class="nav-branch-dot" style="background:var(--branch-c);"></span>Nhánh C: Âm thanh I2S</div>
+            <ul class="nav-list"><li><a class="nav-link" href="09-i2s-master.html" data-lesson-id="C1"><span class="nav-num">09</span><span class="nav-title">Âm thanh I2S song công (i2s_master.v)</span><span class="nav-done-mark" aria-label="Đã học xong">✓</span></a></li></ul>
+          </div>
+        
+          <div>
+            <div class="nav-group-label"><span class="nav-branch-dot" style="background:var(--branch-d);"></span>Nhánh D: I2C & LCD1602</div>
+            <ul class="nav-list"><li><a class="nav-link" href="10-i2c-master.html" data-lesson-id="D1"><span class="nav-num">10</span><span class="nav-title">Giao tiếp I2C Open-Drain (i2c_master.v)</span><span class="nav-done-mark" aria-label="Đã học xong">✓</span></a></li><li><a class="nav-link" href="11-lcd1602-i2c.html" data-lesson-id="D2"><span class="nav-num">11</span><span class="nav-title">Điều khiển LCD1602 (lcd1602_i2c.v)</span><span class="nav-done-mark" aria-label="Đã học xong">✓</span></a></li></ul>
+          </div>
+        
+          <div>
+            <div class="nav-group-label"><span class="nav-branch-dot" style="background:var(--branch-e);"></span>Hội tụ & Kiểm chứng</div>
+            <ul class="nav-list"><li><a class="nav-link" href="12-top-va-xdc.html" data-lesson-id="E1"><span class="nav-num">12</span><span class="nav-title">Ghép toàn mạch Top &amp; File XDC</span><span class="nav-done-mark" aria-label="Đã học xong">✓</span></a></li><li><a class="nav-link" href="13-testbench.html" data-lesson-id="E2"><span class="nav-num">13</span><span class="nav-title">5 file Testbench (fpga/sim/tb_*.v)</span><span class="nav-done-mark" aria-label="Đã học xong">✓</span></a></li></ul>
+          </div>
+        
+    </aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+    
+    <main class="main-content">
+      <section class="lesson-hero">
+        <div class="hero-meta-row">
+          <span class="branch-tag" style="border-color:var(--branch-a);color:var(--branch-a);">Nhánh A: Giao diện bo</span>
+          <span class="meta-chip">Cơ bản</span>
+          <span class="meta-chip">~10 phút</span>
+          <span class="meta-chip">fpga/rtl/debounce.v</span>
+        </div>
+        <h1>Bài 02 (Nhánh A): Đồng bộ 2 Flip-Flop &amp; Chống rung nút bấm</h1>
+        <p class="hero-desc">Giải mã trọn vẹn 37 dòng của debounce.v: chống metastability bằng mạch 2-FF và lọc nhiễu rung cơ học 10 ms cho 8 nút/switch trên Basys 3.</p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" id="toggleDoneBtn" aria-pressed="false">Đánh dấu đã học xong</button>
+          <a class="btn" href="#labPanel">Mở phòng thí nghiệm</a>
+          <a class="btn" href="#sourceExplorer">Xem mã nguồn thật</a>
+          <a class="btn" href="02-debounce.md" target="_blank">Bản gốc .md</a>
+        </div>
+        <div class="prereq-strip"><span class="prereq-label">Kiến thức nền từ bài cha:</span><a class="prereq-link" href="01-goc-re-verilog.html">Bài 01: Gốc rễ Verilog &amp; Tư duy FPGA</a></div>
+      </section>
+
+      <nav class="section-jump-bar" aria-label="Điều hướng nhanh trong bài">
+        <a class="jump-pill" href="#labPanel">Phòng thí nghiệm tương tác</a><a class="jump-pill" href="#1-n-l-i-ki-n-th-c-c-t-b-i-01-d-ng-trong-">1. Ôn lại kiến thức cũ từ Bài 01 (d...</a><a class="jump-pill" href="#2-ki-n-th-c-m-i-b-n-s-h-c-c-b-i-n-y">2. Kiến thức mới bạn sẽ học được ở ...</a><a class="jump-pill" href="#3-v-n-ngo-i-i-th-c-t-i-sao-kh-ng-c-th-ng">3. Vấn đề ngoài đời thực: Tại sao k...</a><a class="jump-pill" href="#4-m-x-t-ng-d-ng-code-trong-fpga-rtl-debo">4. Mổ xẻ từng dòng code trong fpga/...</a><a class="jump-pill" href="#5-kh-i-n-y-n-i-i-u-trong-d-n">5. Khối này nối đi đâu trong dự án?</a><a class="jump-pill" href="#6-t-ki-m-tra-c-u-h-i-gi-m-kh-o">6. Tự kiểm tra &amp; Câu hỏi giám khảo</a><a class="jump-pill" href="#sourceExplorer">Mã nguồn thật đầy đủ</a><a class="jump-pill" href="#quizSection">Trắc nghiệm chấm điểm</a>
+      </nav>
+
+      <section class="lab-panel" id="labPanel" aria-label="Phòng thí nghiệm tương tác">
+        <div class="lab-header">
+          <div class="lab-header-text">
+            <h2>Phòng thí nghiệm 02: Mô phỏng sóng Oscilloscope của debounce.v (COUNT_MAX = 4)</h2>
+            <p>Bấm thử nút có rung cơ học và quan sát trực tiếp sync[0], sync[1], bộ đếm cnt tự xóa về 0 khi nảy rung, rồi chốt sạch sig_out.</p>
+          </div>
+          <span class="lab-badge">LAB TƯƠNG TÁC</span>
+        </div>
+        <div class="lab-body" id="labMount"></div>
+      </section>
+
+      <article class="lesson-article">
+        <h2 id="1-n-l-i-ki-n-th-c-c-t-b-i-01-d-ng-trong-">1. Ôn lại kiến thức cũ từ Bài 01 (dùng trong bài này)</h2>
+<ul><li><code>module #(parameter ...)</code>: Truyền tham số cấu hình trước khi tổng hợp.</li><li><code>$clog2(...)</code>: Tự tính số bit cho bộ đếm.</li><li><code>always @(posedge clk)</code> và <code>&lt;=</code>: Cập nhật các Flip-Flop đồng thời ở mỗi sườn lên 100 MHz (<code>10 ns</code>/nhịp).</li><li>Phép ghép bit <code>{sync[0], sig_in}</code>: Nhồi bit mới vào thanh ghi dịch 2 bit.</li></ul>
+<h2 id="2-ki-n-th-c-m-i-b-n-s-h-c-c-b-i-n-y">2. Kiến thức mới bạn sẽ học được ở bài này</h2>
+<ol><li><strong>Metastability</strong> và mạch <strong>Đồng bộ 2 Flip-Flop (2-FF Synchronizer)</strong> — kỹ thuật bắt buộc cho mọi tín hiệu đi từ thế giới bên ngoài vào FPGA.</li><li><strong>Hiện tượng rung phím cơ học (Switch Bouncing)</strong> và cách lọc sạch bằng bộ đếm ổn định thời gian.</li><li>Cách tái sử dụng <strong>1 module cho 8 nút/công tắc khác nhau</strong> (<code>btnU/D/L/R</code>, <code>sw[0..3]</code>).</li></ol>
+<hr />
+<h2 id="3-v-n-ngo-i-i-th-c-t-i-sao-kh-ng-c-th-ng">3. Vấn đề ngoài đời thực: Tại sao không đọc thẳng chân nút bấm <code>btnU</code>?</h2>
+<p>Có <strong>2 &quot;cạm bẫy vật lý&quot;</strong> khi nối nút bấm cơ học trên Basys 3 vào mạch 100 MHz:</p>
+<ol><li><strong>Rung tiếp điểm (Bouncing):</strong> Khi ngón tay bạn ấn <code>BTNU</code> 1 lần, lá đồng bên trong nút không dính chặt ngay mà <strong>nảy lạch cạch</strong> <code>0 → 1 → 0 → 1 → 0 → 1</code> hàng chục lần trong khoảng <strong>2–5 mili-giây</strong>! Nếu không lọc, FPGA chạy 100 MHz sẽ tưởng bạn bấm <code>BTND</code> (bật/tắt ghi âm) 15 lần liên tiếp trong chớp mắt!</li><li><strong>Metastability (Trạng thái lấp lửng):</strong> Bạn bấm nút vào lúc bất kỳ, không bao giờ trùng khít với nhịp <code>clk</code> 100 MHz. Nếu điện áp đang chuyển giữa chừng (<code>~1.6V</code>, không ra <code>0</code> cũng chẳng ra <code>1</code>) đúng ngay tích tắc sườn lên <code>clk</code>, Flip-Flop đầu tiên có thể bị &quot;treo lơ lửng&quot; mất vài nanô-giây. Cho tín hiệu đi qua <strong>2 Flip-Flop nối tiếp (<code>sync[0]</code> rồi <code>sync[1]</code>)</strong> sẽ cho Flip-Flop thứ nhất đủ <code>10 ns</code> để ổn định hẳn về <code>0</code> hoặc <code>1</code> trước khi mạch chính đọc <code>sync[1]</code>.</li></ol>
+<p><strong>Giải pháp của <code>debounce.v</code>:</strong></p>
+<blockquote><p>&quot;Muốn đổi đầu ra <code>sig_out</code>, tín hiệu sau đồng bộ <code>sync[1]</code> phải giữ <strong>im lìm không đổi</strong> trong suốt <strong>10 ms liên tục</strong> (<code>1.000.000</code> nhịp clock). Chỉ cần nảy ngược lại 1 nhịp thôi là đếm lại từ đầu!&quot;</p></blockquote>
+<hr />
+<h2 id="4-m-x-t-ng-d-ng-code-trong-fpga-rtl-debo">4. Mổ xẻ từng dòng code trong <code>fpga/rtl/debounce.v</code></h2>
+<h3 id="ph-n-1-khai-b-o-c-ng-tham-s-d-ng-5-13">Phần 1: Khai báo cổng &amp; tham số <button type="button" class="line-jump-btn" data-file-idx="0" data-start="5" data-end="13" title="Nhảy xuống phần mã nguồn đầy đủ và tô sáng dòng 5..13">Soi dòng 5–13</button></h3>
+<div class="code-block-wrap"><div class="code-block-bar"><span>Verilog RTL</span><button type="button" class="code-copy-btn">Chép code</button></div><pre><code><span class="tok-kw">module</span> debounce #(
+    <span class="tok-kw">parameter</span> COUNT_MAX = <span class="tok-num">1_000_000</span>
+)(
+    <span class="tok-kw">input</span>  <span class="tok-type">wire</span> clk,
+    <span class="tok-kw">input</span>  <span class="tok-type">wire</span> rst,
+    <span class="tok-kw">input</span>  <span class="tok-type">wire</span> sig_in,
+    <span class="tok-kw">output</span> <span class="tok-type">reg</span>  sig_out
+);</code></pre></div>
+<ul><li><code>COUNT_MAX = 1_000_000</code>: Ở <code>100 MHz</code>, <code>1.000.000 × 10 ns = 10.000.000 ns = 10 ms</code>. Con số 10 ms dài hơn mọi nhiễu rung phím (2–5 ms) nhưng ngắn hơn rất nhiều so với cảm nhận con người (bấm tay mất 100–200 ms), nên bấm rất nhạy mà không bao giờ bị đúp lệnh!</li><li>Khi chạy mô phỏng testbench (<code>tb_voicebridge_top.v</code>), ta ghi đè <code>COUNT_MAX = 4</code> để mô phỏng xong trong vài micro-giây thay vì đợi 10 ms thật.</li><li><code>sig_in</code>: Tín hiệu thô từ nút bấm / công tắc ngoài bo.</li><li><code>sig_out</code>: Tín hiệu đã lọc sạch bóng nhiễu.</li></ul>
+<h3 id="ph-n-2-t-nh-r-ng-b-m-khai-b-o-thanh-ghi-">Phần 2: Tính độ rộng bộ đếm &amp; khai báo thanh ghi nội bộ <button type="button" class="line-jump-btn" data-file-idx="0" data-start="15" data-end="18" title="Nhảy xuống phần mã nguồn đầy đủ và tô sáng dòng 15..18">Soi dòng 15–18</button></h3>
+<div class="code-block-wrap"><div class="code-block-bar"><span>Verilog RTL</span><button type="button" class="code-copy-btn">Chép code</button></div><pre><code>    <span class="tok-kw">localparam</span> CW = (COUNT_MAX &gt; <span class="tok-num">1</span>) ? <span class="tok-sys">$clog2</span>(COUNT_MAX + <span class="tok-num">1</span>) : <span class="tok-num">1</span>;
+
+    <span class="tok-type">reg</span> [<span class="tok-num">1</span>:<span class="tok-num">0</span>]    sync;
+    <span class="tok-type">reg</span> [CW-<span class="tok-num">1</span>:<span class="tok-num">0</span>] cnt;</code></pre></div>
+<ul><li><code>CW</code>: Với <code>COUNT_MAX = 1_000_000</code>, <code>$clog2(1_000_001) = 20</code> bit (vì <span class="math-inline">2<sup>19</sup> = 524 288 < 1 000 000 < 1 048 576 = 2<sup>20</sup></span>). Vậy <code>cnt</code> là <code>reg [19:0]</code>.</li><li><code>reg [1:0] sync</code>: Chính là <strong>2 Flip-Flop đồng bộ</strong> (<code>sync[0]</code> là tầng 1, <code>sync[1]</code> là tầng 2 an toàn).</li></ul>
+<h3 id="ph-n-3-l-i-m-ch-ng-b-b-m-l-c-rung-d-ng-2">Phần 3: Lõi mạch đồng bộ + bộ đếm lọc rung <button type="button" class="line-jump-btn" data-file-idx="0" data-start="20" data-end="35" title="Nhảy xuống phần mã nguồn đầy đủ và tô sáng dòng 20..35">Soi dòng 20–35</button></h3>
+<div class="code-block-wrap"><div class="code-block-bar"><span>Verilog RTL</span><button type="button" class="code-copy-btn">Chép code</button></div><pre><code>    <span class="tok-kw">always</span> @(<span class="tok-kw">posedge</span> clk) <span class="tok-kw">begin</span>
+        <span class="tok-kw">if</span> (rst) <span class="tok-kw">begin</span>
+            sync    &lt;= <span class="tok-num">2&#x27;b00</span>;
+            cnt     &lt;= <span class="tok-num">0</span>;
+            sig_out &lt;= <span class="tok-num">1&#x27;b0</span>;
+        <span class="tok-kw">end</span> <span class="tok-kw">else</span> <span class="tok-kw">begin</span>
+            sync &lt;= {sync[<span class="tok-num">0</span>], sig_in};
+            <span class="tok-kw">if</span> (sync[<span class="tok-num">1</span>] == sig_out) <span class="tok-kw">begin</span>
+                cnt &lt;= <span class="tok-num">0</span>;
+            <span class="tok-kw">end</span> <span class="tok-kw">else</span> <span class="tok-kw">if</span> (cnt == COUNT_MAX - <span class="tok-num">1</span>) <span class="tok-kw">begin</span>
+                sig_out &lt;= sync[<span class="tok-num">1</span>];
+                cnt     &lt;= <span class="tok-num">0</span>;
+            <span class="tok-kw">end</span> <span class="tok-kw">else</span> <span class="tok-kw">begin</span>
+                cnt &lt;= cnt + <span class="tok-num">1&#x27;b1</span>;
+            <span class="tok-kw">end</span>
+        <span class="tok-kw">end</span>
+    <span class="tok-kw">end</span></code></pre></div>
+<p>Hãy chạy tay từng nhịp clock để thấy nó hoạt động thông minh thế nào (giả sử <code>COUNT_MAX = 4</code>, ban đầu <code>sig_out = 0</code>):</p>
+<div class="table-wrap"><table><thead><tr><th>Nhịp clock</th><th><code>sig_in</code> (ngoài bo)</th><th><code>sync</code> (sau nhịp)</th><th><code>sync[1]</code> (đang so)</th><th><code>cnt</code> (sau nhịp)</th><th><code>sig_out</code></th><th>Diễn giải</th></tr></thead><tbody><tr><td>0</td><td><code>1</code> (vừa bấm)</td><td><code>2&#x27;b01</code></td><td><code>0</code></td><td><code>0</code></td><td><code>0</code></td><td><code>sig_in</code> vào tầng 1 <code>sync[0]</code></td></tr><tr><td>1</td><td><code>1</code></td><td><code>2&#x27;b11</code></td><td><code>0</code>→<code>1</code></td><td><code>0</code></td><td><code>0</code></td><td><code>sync[0]</code> cũ (<code>1</code>) đẩy sang <code>sync[1]</code></td></tr><tr><td>2</td><td><code>0</code> (<strong>nảy rung!</strong>)</td><td><code>2&#x27;b10</code></td><td><code>1</code> (<code>!= 0</code>)</td><td><code>1</code></td><td><code>0</code></td><td>Khác <code>sig_out</code> → bắt đầu đếm <code>cnt = 1</code></td></tr><tr><td>3</td><td><code>1</code></td><td><code>2&#x27;b01</code></td><td><code>0</code> (<code>== 0</code>)</td><td><strong><code>0</code></strong></td><td><code>0</code></td><td>Do nảy rung, <code>sync[1]</code> rớt về <code>0</code> → <strong>reset <code>cnt = 0</code> ngay!</strong></td></tr><tr><td>4</td><td><code>1</code> (ổn định)</td><td><code>2&#x27;b11</code></td><td><code>1</code> (<code>!= 0</code>)</td><td><code>1</code></td><td><code>0</code></td><td>Đếm lại từ 1</td></tr><tr><td>5</td><td><code>1</code></td><td><code>2&#x27;b11</code></td><td><code>1</code> (<code>!= 0</code>)</td><td><code>2</code></td><td><code>0</code></td><td>Giữ yên → <code>cnt = 2</code></td></tr><tr><td>6</td><td><code>1</code></td><td><code>2&#x27;b11</code></td><td><code>1</code> (<code>!= 0</code>)</td><td><code>3</code></td><td><code>0</code></td><td>Giữ yên → <code>cnt = 3</code> (<code>== COUNT_MAX - 1</code>)</td></tr><tr><td>7</td><td><code>1</code></td><td><code>2&#x27;b11</code></td><td><code>1</code> (<code>!= 0</code>)</td><td><code>0</code></td><td><strong><code>1</code></strong></td><td>Đủ <code>COUNT_MAX</code> nhịp ổn định → <strong>chốt <code>sig_out &lt;= 1</code>!</strong></td></tr></tbody></table></div>
+<blockquote><p><strong>Chú ý cực hay:</strong> Bộ lọc này hoạt động đối xứng cho <strong>cả lúc bấm (<code>0 → 1</code>) lẫn lúc nhả nút (<code>1 → 0</code>)</strong> vì điều kiện chỉ hỏi <code>sync[1] == sig_out</code>!</p></blockquote>
+<hr />
+<h2 id="5-kh-i-n-y-n-i-i-u-trong-d-n">5. Khối này nối đi đâu trong dự án?</h2>
+<p>Trong <code>voicebridge_top.v</code> (Bài 12), ta tạo <strong>8 bản sao</strong> của <code>debounce</code>:</p>
+<ul><li><code>btnU_db</code>, <code>btnD_db</code>, <code>btnL_db</code>, <code>btnR_db</code> (4 nút điều khiển)</li><li><code>sw0_db</code>, <code>sw1_db</code>, <code>sw2_db</code>, <code>sw3_db</code> (4 công tắc gạt)</li></ul>
+<p>Và mẫu <strong>đồng bộ 2-FF <code>sync &lt;= {sync[0], in};</code></strong> bạn vừa học ở đây sẽ <strong>tái xuất hiện</strong> trong:</p>
+<ul><li><code>uart_rx.v</code> (Bài 05) cho chân <code>rxd</code></li><li><code>i2s_master.v</code> (Bài 09) cho chân <code>i2s_sd</code> từ micro</li><li><code>i2c_master.v</code> (Bài 10) cho chân <code>sda_in</code> từ LCD!</li></ul>
+<hr />
+<h2 id="6-t-ki-m-tra-c-u-h-i-gi-m-kh-o">6. Tự kiểm tra &amp; Câu hỏi giám khảo</h2>
+<ol><li><strong>Tại sao có tới 2 bit <code>sync</code> (<code>sync[1:0]</code>) mà không dùng 1 bit?</strong><details class="qa-reveal"><summary>Xem giải thích đáp án</summary><div class="qa-reveal-body">Tầng 1 (<code>sync[0]</code>) hứng tín hiệu bất đồng bộ từ bên ngoài và có thể bị metastability; tầng 2 (<code>sync[1]</code>) đọc lại sau 1 chu kỳ 10 ns khi tầng 1 đã ổn định, tránh lan lỗi vào mạch logic phía sau.</div></details></li><li><strong>Nếu muốn tăng thời gian chống rung lên 20 ms ở clock 100 MHz thì đặt <code>COUNT_MAX</code> bằng bao nhiêu?</strong><details class="qa-reveal"><summary>Xem giải thích đáp án</summary><div class="qa-reveal-body"><span class="math-inline">20 ms / 10 ns = 2 000 000</span>. Khi đó <code>CW</code> tự động tăng lên <code>$clog2(2_000_001) = 21</code> bit mà không cần sửa 1 dòng logic nào!</div></details></li></ol>
+<hr />
+      </article>
+
+      
+    <section class="source-explorer" id="sourceExplorer" aria-label="Mã nguồn đầy đủ">
+      <div class="source-header">
+        <div>
+          <h2>Trình soi mã nguồn thật đầy đủ (bấm các nút "Soi dòng" phía trên để tô sáng)</h2>
+        </div>
+        <button type="button" class="btn" id="clearHighlightBtn">Bỏ tô sáng dòng</button>
+      </div>
+      <div class="source-tabs" role="tablist"><button type="button" class="source-tab active" role="tab" aria-selected="true">fpga/rtl/debounce.v (37 dòng)</button></div>
+      <div class="source-pane active" role="tabpanel"><div class="src-line" data-ln="1"><span class="src-ln">1</span><span class="src-code"><span class="tok-cmt">// ============================================================================</span></span></div><div class="src-line" data-ln="2"><span class="src-ln">2</span><span class="src-code"><span class="tok-cmt">// debounce.v - Dong bo 2 flip-flop va chong rung phim/cong tac.</span></span></div><div class="src-line" data-ln="3"><span class="src-ln">3</span><span class="src-code"><span class="tok-cmt">// Mac dinh COUNT_MAX = 1_000_000 (10 ms @ 100 MHz).</span></span></div><div class="src-line" data-ln="4"><span class="src-ln">4</span><span class="src-code"><span class="tok-cmt">// ============================================================================</span></span></div><div class="src-line" data-ln="5"><span class="src-ln">5</span><span class="src-code"><span class="tok-kw">module</span> debounce #(</span></div><div class="src-line" data-ln="6"><span class="src-ln">6</span><span class="src-code">    <span class="tok-kw">parameter</span> COUNT_MAX = <span class="tok-num">1_000_000</span></span></div><div class="src-line" data-ln="7"><span class="src-ln">7</span><span class="src-code">)(</span></div><div class="src-line" data-ln="8"><span class="src-ln">8</span><span class="src-code">    <span class="tok-kw">input</span>  <span class="tok-type">wire</span> clk,</span></div><div class="src-line" data-ln="9"><span class="src-ln">9</span><span class="src-code">    <span class="tok-kw">input</span>  <span class="tok-type">wire</span> rst,</span></div><div class="src-line" data-ln="10"><span class="src-ln">10</span><span class="src-code">    <span class="tok-kw">input</span>  <span class="tok-type">wire</span> sig_in,</span></div><div class="src-line" data-ln="11"><span class="src-ln">11</span><span class="src-code">    <span class="tok-kw">output</span> <span class="tok-type">reg</span>  sig_out</span></div><div class="src-line" data-ln="12"><span class="src-ln">12</span><span class="src-code">);</span></div><div class="src-line" data-ln="13"><span class="src-ln">13</span><span class="src-code"> </span></div><div class="src-line" data-ln="14"><span class="src-ln">14</span><span class="src-code">    <span class="tok-kw">localparam</span> CW = (COUNT_MAX &gt; <span class="tok-num">1</span>) ? <span class="tok-sys">$clog2</span>(COUNT_MAX + <span class="tok-num">1</span>) : <span class="tok-num">1</span>;</span></div><div class="src-line" data-ln="15"><span class="src-ln">15</span><span class="src-code"> </span></div><div class="src-line" data-ln="16"><span class="src-ln">16</span><span class="src-code">    <span class="tok-type">reg</span> [<span class="tok-num">1</span>:<span class="tok-num">0</span>]    sync;</span></div><div class="src-line" data-ln="17"><span class="src-ln">17</span><span class="src-code">    <span class="tok-type">reg</span> [CW-<span class="tok-num">1</span>:<span class="tok-num">0</span>] cnt;</span></div><div class="src-line" data-ln="18"><span class="src-ln">18</span><span class="src-code"> </span></div><div class="src-line" data-ln="19"><span class="src-ln">19</span><span class="src-code">    <span class="tok-kw">always</span> @(<span class="tok-kw">posedge</span> clk) <span class="tok-kw">begin</span></span></div><div class="src-line" data-ln="20"><span class="src-ln">20</span><span class="src-code">        <span class="tok-kw">if</span> (rst) <span class="tok-kw">begin</span></span></div><div class="src-line" data-ln="21"><span class="src-ln">21</span><span class="src-code">            sync    &lt;= <span class="tok-num">2&#x27;b00</span>;</span></div><div class="src-line" data-ln="22"><span class="src-ln">22</span><span class="src-code">            cnt     &lt;= <span class="tok-num">0</span>;</span></div><div class="src-line" data-ln="23"><span class="src-ln">23</span><span class="src-code">            sig_out &lt;= <span class="tok-num">1&#x27;b0</span>;</span></div><div class="src-line" data-ln="24"><span class="src-ln">24</span><span class="src-code">        <span class="tok-kw">end</span> <span class="tok-kw">else</span> <span class="tok-kw">begin</span></span></div><div class="src-line" data-ln="25"><span class="src-ln">25</span><span class="src-code">            sync &lt;= {sync[<span class="tok-num">0</span>], sig_in};</span></div><div class="src-line" data-ln="26"><span class="src-ln">26</span><span class="src-code">            <span class="tok-kw">if</span> (sync[<span class="tok-num">1</span>] == sig_out) <span class="tok-kw">begin</span></span></div><div class="src-line" data-ln="27"><span class="src-ln">27</span><span class="src-code">                cnt &lt;= <span class="tok-num">0</span>;</span></div><div class="src-line" data-ln="28"><span class="src-ln">28</span><span class="src-code">            <span class="tok-kw">end</span> <span class="tok-kw">else</span> <span class="tok-kw">if</span> (cnt == COUNT_MAX - <span class="tok-num">1</span>) <span class="tok-kw">begin</span></span></div><div class="src-line" data-ln="29"><span class="src-ln">29</span><span class="src-code">                sig_out &lt;= sync[<span class="tok-num">1</span>];</span></div><div class="src-line" data-ln="30"><span class="src-ln">30</span><span class="src-code">                cnt     &lt;= <span class="tok-num">0</span>;</span></div><div class="src-line" data-ln="31"><span class="src-ln">31</span><span class="src-code">            <span class="tok-kw">end</span> <span class="tok-kw">else</span> <span class="tok-kw">begin</span></span></div><div class="src-line" data-ln="32"><span class="src-ln">32</span><span class="src-code">                cnt &lt;= cnt + <span class="tok-num">1&#x27;b1</span>;</span></div><div class="src-line" data-ln="33"><span class="src-ln">33</span><span class="src-code">            <span class="tok-kw">end</span></span></div><div class="src-line" data-ln="34"><span class="src-ln">34</span><span class="src-code">        <span class="tok-kw">end</span></span></div><div class="src-line" data-ln="35"><span class="src-ln">35</span><span class="src-code">    <span class="tok-kw">end</span></span></div><div class="src-line" data-ln="36"><span class="src-ln">36</span><span class="src-code"> </span></div><div class="src-line" data-ln="37"><span class="src-ln">37</span><span class="src-code"><span class="tok-kw">endmodule</span></span></div></div>
+    </section>
+    
+      
+    <section class="quiz-section" id="quizSection" aria-label="Trắc nghiệm kiểm tra kiến thức">
+      <div class="quiz-head">
+        <h2>Kiểm tra nhanh kiến thức bài này (tự chấm điểm ngay)</h2>
+        <span class="quiz-score" id="quizScore">Điểm: 0 / 3</span>
+      </div>
+      
+        <div class="quiz-item" data-answer="1" data-explain="Đồng bộ 2 Flip-Flop (2-FF synchronizer) là quy tắc bắt buộc với mọi tín hiệu đi từ bên ngoài vào miền xung 100 MHz.">
+          <div class="quiz-q">Câu 1: Vì sao debounce.v dùng thanh ghi 2 bit sync[1:0] thay vì đưa thẳng sig_in vào bộ đếm?</div>
+          <div class="quiz-opts"><button type="button" class="quiz-opt">A. Để làm chậm tín hiệu nút bấm đi 10 mili-giây</button><button type="button" class="quiz-opt">B. Để chống metastability: tầng sync[0] hứng tín hiệu ngoài bất đồng bộ và có đủ 10 ns ổn định trước khi sync[1] đọc lại</button><button type="button" class="quiz-opt">C. Vì Verilog không cho phép đọc trực tiếp cổng input</button></div>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        
+        <div class="quiz-item" data-answer="1" data-explain="1,000,000 x 10 ns = 10,000,000 ns = 10 ms.">
+          <div class="quiz-q">Câu 2: Ở clock 100 MHz (10 ns/nhịp), COUNT_MAX = 1_000_000 tương ứng thời gian giữ ổn định bao lâu?</div>
+          <div class="quiz-opts"><button type="button" class="quiz-opt">A. 1 ms</button><button type="button" class="quiz-opt">B. 10 ms (dài hơn rung phím 2-5 ms nhưng vẫn rất nhạy với tay người)</button><button type="button" class="quiz-opt">C. 100 ms</button></div>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        
+        <div class="quiz-item" data-answer="1" data-explain="Dòng if (sync[1] == sig_out) cnt &lt;= 0; đảm bảo đầu ra chỉ đổi khi tín hiệu đầu vào đứng yên liên tục đủ 10 ms.">
+          <div class="quiz-q">Câu 3: Trong lúc bộ đếm cnt đang đếm tới 500,000 mà lá đồng nút bấm nảy ngược lại 1 nhịp khiến sync[1] == sig_out thì mạch làm gì?</div>
+          <div class="quiz-opts"><button type="button" class="quiz-opt">A. Tạm dừng cnt ở 500,000 rồi đếm tiếp</button><button type="button" class="quiz-opt">B. Xóa cnt về 0 ngay lập tức và buộc đếm lại từ đầu</button><button type="button" class="quiz-opt">C. Đổi ngay sig_out lên 1</button></div>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        
+    </section>
+    
+
+      <nav class="lesson-footer-nav" aria-label="Chuyển bài học">
+        <a class="footer-card" href="01-goc-re-verilog.html"><span class="footer-card-dir">Bài trước</span><span class="footer-card-title">Bài 01: Gốc rễ Verilog &amp; Tư duy FPGA</span></a>
+        <a class="footer-card" href="../VERILOG_BRAINSTORM_MAP.html"><span class="footer-card-dir">Toàn cảnh</span><span class="footer-card-title">Mở Sơ đồ Cây Brainstorm SVG</span></a>
+        <a class="footer-card" href="03-vu-meter.html"><span class="footer-card-dir">Bài tiếp theo</span><span class="footer-card-title">Bài 03: Thanh LED đo âm lượng (vu_meter.v)</span></a>
+      </nav>
+    </main>
+  </div>
+  <script src="assets/labs-part1.js"></script>
+  <script src="assets/course.js"></script>
+</body>
+</html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài 03 (Nhánh A): Số bù 2, dịch bit &amp; Thanh LED VU Meter | VoiceBridge 2026</title>
+  <link rel="stylesheet" href="assets/course.css" />
+</head>
+<body data-current-lesson="A2" data-lab-id="lab03">
+  
+    <div class="read-progress" id="readProgress" aria-hidden="true"></div>
+    <header class="site-header">
+      <div class="header-left">
+        <button type="button" class="btn btn-icon mobile-menu-btn" id="mobileMenuBtn" aria-label="Mở danh mục bài học" aria-expanded="false" aria-controls="courseSidebar">Menu</button>
+        <a class="brand-link" href="index.html">
+          <span class="brand-mark" aria-hidden="true">VB</span>
+          <span>Verilog VoiceBridge 2026</span>
+        </a>
+        <span class="header-crumb">/ Bài 03: Thanh LED đo âm lượng (vu_meter.v)</span>
+      </div>
+      <div class="header-actions">
+        <a class="btn" href="../VERILOG_BRAINSTORM_MAP.html">Sơ đồ Brainstorm</a>
+        <button type="button" class="btn" id="themeToggleBtn" aria-pressed="false">Chế độ Tối</button>
+      </div>
+    </header>
+    
+  <div class="course-shell">
+    
+    <aside class="sidebar" id="courseSidebar" aria-label="Danh mục khóa học Verilog">
+      <div class="sidebar-progress">
+        <div class="sp-row">
+          <span>Tiến độ khóa học</span>
+          <strong id="sidebarProgressText">0 / 13 (0%)</strong>
+        </div>
+        <div class="sp-track"><div class="sp-fill" id="sidebarProgressFill"></div></div>
+      </div>
+      
+      <ul class="nav-list">
+        <li>
+          <a class="nav-link" href="index.html">
+            <span class="nav-num">00</span>
+            <span class="nav-title">Trang chủ Khóa học</span>
+          </a>
+        </li>
+        <li>
+          <a class="nav-link" href="../VERILOG_BRAINSTORM_MAP.html">
+            <span class="nav-num">MAP</span>
+            <span class="nav-title">Bản đồ Cây Brainstorm SVG</span>
+          </a>
+        </li>
+      </ul>
+    
+          <div>
+            <div class="nav-group-label"><span class="nav-branch-dot" style="background:var(--branch-root);"></span>Gốc rễ</div>
+            <ul class="nav-list"><li><a class="nav-link" href="01-goc-re-verilog.html" data-lesson-id="B01"><span class="nav-num">01</span><span class="nav-title">Gốc rễ Verilog &amp; Tư duy FPGA</span><span class="nav-done-mark" aria-label="Đã học xong">✓</span></a></li></ul>
+          </div>
+        
+          <div>
+            <div class="nav-group-label"><span class="nav-branch-dot" style="background:var(--branch-a);"></span>Nhánh A: Giao diện bo</div>
+            <ul class="nav-list"><li><a class="nav-link" href="02-debounce.html" data-lesson-id="A1"><span class="nav-num">02</span><span class="nav-title">Chống rung nút bấm (debounce.v)</span><span class="nav-done-mark" aria-label="Đã học xong">✓</span></a></li><li><a class="nav-link active" href="03-vu-meter.html" data-lesson-id="A2"><span class="nav-num">03</span><span class="nav-title">Thanh LED đo âm lượng (vu_meter.v)</span><span class="nav-done-mark" aria-label="Đã học xong">✓</span></a></li><li><a class="nav-link" href="04-seven-seg-ctrl.html" data-lesson-id="A3"><span class="nav-num">04</span><span class="nav-title">LED 7 đoạn (seven_seg_ctrl.v)</span><span class="nav-done-mark" aria-label="Đã học xong">✓</span></a></li></ul>
+          </div>
+        
+          <div>
+            <div class="nav-group-label"><span class="nav-branch-dot" style="background:var(--branch-b);"></span>Nhánh B: PC UART & FIFO</div>
+            <ul class="nav-list"><li><a class="nav-link" href="05-uart-tx-rx.html" data-lesson-id="B1"><span class="nav-num">05</span><span class="nav-title">Phát &amp; nhận UART (uart_tx/rx.v)</span><span class="nav-done-mark" aria-label="Đã học xong">✓</span></a></li><li><a class="nav-link" href="06-uart-rx-demux.html" data-lesson-id="B2"><span class="nav-num">06</span><span class="nav-title">Tách gói tin UART (uart_rx_demux.v)</span><span class="nav-done-mark" aria-label="Đã học xong">✓</span></a></li><li><a class="nav-link" href="07-audio-player.html" data-lesson-id="B3"><span class="nav-num">07</span><span class="nav-title">Bộ đệm loa FIFO (audio_player.v)</span><span class="nav-done-mark" aria-label="Đã học xong">✓</span></a></li><li><a class="nav-link" href="08-audio-uart-streamer.html" data-lesson-id="B4"><span class="nav-num">08</span><span class="nav-title">Gửi Mic &amp; Arbiter (audio_uart_streamer.v)</span><span class="nav-done-mark" aria-label="Đã học xong">✓</span></a></li></ul>
+          </div>
+        
+          <div>
+            <div class="nav-group-label"><span class="nav-branch-dot" style="background:var(--branch-c);"></span>Nhánh C: Âm thanh I2S</div>
+            <ul class="nav-list"><li><a class="nav-link" href="09-i2s-master.html" data-lesson-id="C1"><span class="nav-num">09</span><span class="nav-title">Âm thanh I2S song công (i2s_master.v)</span><span class="nav-done-mark" aria-label="Đã học xong">✓</span></a></li></ul>
+          </div>
+        
+          <div>
+            <div class="nav-group-label"><span class="nav-branch-dot" style="background:var(--branch-d);"></span>Nhánh D: I2C & LCD1602</div>
+            <ul class="nav-list"><li><a class="nav-link" href="10-i2c-master.html" data-lesson-id="D1"><span class="nav-num">10</span><span class="nav-title">Giao tiếp I2C Open-Drain (i2c_master.v)</span><span class="nav-done-mark" aria-label="Đã học xong">✓</span></a></li><li><a class="nav-link" href="11-lcd1602-i2c.html" data-lesson-id="D2"><span class="nav-num">11</span><span class="nav-title">Điều khiển LCD1602 (lcd1602_i2c.v)</span><span class="nav-done-mark" aria-label="Đã học xong">✓</span></a></li></ul>
+          </div>
+        
+          <div>
+            <div class="nav-group-label"><span class="nav-branch-dot" style="background:var(--branch-e);"></span>Hội tụ & Kiểm chứng</div>
+            <ul class="nav-list"><li><a class="nav-link" href="12-top-va-xdc.html" data-lesson-id="E1"><span class="nav-num">12</span><span class="nav-title">Ghép toàn mạch Top &amp; File XDC</span><span class="nav-done-mark" aria-label="Đã học xong">✓</span></a></li><li><a class="nav-link" href="13-testbench.html" data-lesson-id="E2"><span class="nav-num">13</span><span class="nav-title">5 file Testbench (fpga/sim/tb_*.v)</span><span class="nav-done-mark" aria-label="Đã học xong">✓</span></a></li></ul>
+          </div>
+        
+    </aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+    
+    <main class="main-content">
+      <section class="lesson-hero">
+        <div class="hero-meta-row">
+          <span class="branch-tag" style="border-color:var(--branch-a);color:var(--branch-a);">Nhánh A: Giao diện bo</span>
+          <span class="meta-chip">Cơ bản</span>
+          <span class="meta-chip">~12 phút</span>
+          <span class="meta-chip">fpga/rtl/vu_meter.v</span>
+        </div>
+        <h1>Bài 03 (Nhánh A): Số bù 2, dịch bit &amp; Thanh LED VU Meter</h1>
+        <p class="hero-desc">Biến mẫu âm thanh 24-bit có dấu từ Micro/Loa thành 7 đèn LED nhảy mượt theo thang dB logarit bằng dịch bit và vòng lặp generate for.</p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" id="toggleDoneBtn" aria-pressed="false">Đánh dấu đã học xong</button>
+          <a class="btn" href="#labPanel">Mở phòng thí nghiệm</a>
+          <a class="btn" href="#sourceExplorer">Xem mã nguồn thật</a>
+          <a class="btn" href="03-vu-meter.md" target="_blank">Bản gốc .md</a>
+        </div>
+        <div class="prereq-strip"><span class="prereq-label">Kiến thức nền từ bài cha:</span><a class="prereq-link" href="01-goc-re-verilog.html">Bài 01: Gốc rễ Verilog &amp; Tư duy FPGA</a><a class="prereq-link" href="02-debounce.html">Bài 02: Chống rung nút bấm (debounce.v)</a></div>
+      </section>
+
+      <nav class="section-jump-bar" aria-label="Điều hướng nhanh trong bài">
+        <a class="jump-pill" href="#labPanel">Phòng thí nghiệm tương tác</a><a class="jump-pill" href="#1-n-l-i-ki-n-th-c-c-li-n-k-t-t-b-i-01-b-">1. Ôn lại kiến thức cũ (liên kết từ...</a><a class="jump-pill" href="#2-ki-n-th-c-m-i-b-n-s-h-c-c-b-i-n-y">2. Kiến thức mới bạn sẽ học được ở ...</a><a class="jump-pill" href="#3-b-c-tranh-th-c-t-l-m-sao-bi-n-s-ng-m-t">3. Bức tranh thực tế: Làm sao biến ...</a><a class="jump-pill" href="#4-m-x-t-ng-d-ng-code-trong-fpga-rtl-vu-m">4. Mổ xẻ từng dòng code trong fpga/...</a><a class="jump-pill" href="#5-t-ki-m-tra-c-u-h-i-gi-m-kh-o">5. Tự kiểm tra &amp; Câu hỏi giám khảo</a><a class="jump-pill" href="#sourceExplorer">Mã nguồn thật đầy đủ</a><a class="jump-pill" href="#quizSection">Trắc nghiệm chấm điểm</a>
+      </nav>
+
+      <section class="lab-panel" id="labPanel" aria-label="Phòng thí nghiệm tương tác">
+        <div class="lab-header">
+          <div class="lab-header-text">
+            <h2>Phòng thí nghiệm 03: Giả lập mẫu âm thanh 24-bit có dấu &amp; 7 đèn LED Basys 3</h2>
+            <p>Kéo biên độ âm thanh sang cả miền âm (số bù 2), kích tiếng vỗ tay và quan sát đỉnh peak suy giảm mượt mà về đúng 0.</p>
+          </div>
+          <span class="lab-badge">LAB TƯƠNG TÁC</span>
+        </div>
+        <div class="lab-body" id="labMount"></div>
+      </section>
+
+      <article class="lesson-article">
+        <h2 id="1-n-l-i-ki-n-th-c-c-li-n-k-t-t-b-i-01-b-">1. Ôn lại kiến thức cũ (liên kết từ Bài 01 &amp; Bài 02)</h2>
+<ul><li><code>parameter</code> cấu hình module linh hoạt (giống <code>COUNT_MAX</code> ở Bài 02).</li><li><code>always @(posedge clk)</code> + <code>if (rst)</code> + <code>&lt;=</code> (Bài 01 &amp; 02).</li><li>Toán tử 3 ngôi <code>cond ? A : B</code>, phép đảo bit <code>~</code>, dịch phải <code>&gt;&gt;</code>, và toán tử OR thu gọn <code>|</code> (Bài 01).</li></ul>
+<h2 id="2-ki-n-th-c-m-i-b-n-s-h-c-c-b-i-n-y">2. Kiến thức mới bạn sẽ học được ở bài này</h2>
+<ol><li><strong>Số có dấu bù 2 (Two&#x27;s Complement)</strong> trong âm thanh số 24-bit và cách lấy <strong>trị tuyệt đối <span class="math-inline">|x|</span></strong> chỉ bằng 1 dòng mạch tổ hợp.</li><li><strong>Thuật toán giữ đỉnh &amp; giảm dần (Peak-Hold + Exponential Decay)</strong> dùng phép dịch bit <code>peak &gt;&gt; 12</code> (chia 4096 miễn phí, không cần nhân/chia thực!).</li><li><strong>Vòng lặp <code>generate for</code> + <code>genvar</code></strong>: Nhân bản tự động nhiều dây mạch song song trong phần cứng.</li><li><strong>Mẹo kiểm tra thang đo logarit (dB)</strong> chỉ bằng phép OR các bit cao <code>|peak[23 : k]</code>.</li></ol>
+<hr />
+<h2 id="3-b-c-tranh-th-c-t-l-m-sao-bi-n-s-ng-m-t">3. Bức tranh thực tế: Làm sao biến sóng âm thanh thành 7 đèn LED nhún nhảy?</h2>
+<p>Âm thanh từ micro INMP441 (hoặc nhạc phát ra loa MAX98357A) là các con số <strong>24-bit có dấu</strong> dao động liên tục giữa <strong>dương</strong> và <strong>âm</strong> (như sóng hình sin, 48.828 mẫu mỗi giây):</p>
+<ul><li>Nếu hiển thị trực tiếp lên LED, đèn sẽ chớp 48.828 lần/giây — mắt người không nhìn kịp (hoặc thấy mờ tịt).</li><li>Hơn nữa, tai người cảm nhận độ to theo <strong>thang logarit (dB)</strong> chứ không tuyến tính: gấp đôi biên độ ≈ tăng <strong>+6 dB</strong>, gấp 4 biên độ (<span class="math-inline">2<sup>2</sup></span>) ≈ tăng <strong>+12 dB</strong>.</li></ul>
+<p>Vì vậy <code>vu_meter.v</code> làm đúng 3 việc siêu gọn:</p>
+<ol><li><strong>Lấy độ lớn (trị tuyệt đối <code>mag</code>):</strong> biến giá trị âm thành dương.</li><li><strong>Bắt đỉnh &amp; hạ từ từ (<code>peak</code>):</strong> âm thanh to lên thì nhảy lên đỉnh ngay lập tức; khi im ắng thì tụt dần êm ái trong ~84 ms để mắt người nhìn thấy thanh LED &quot;rơi mượt&quot;.</li><li><strong>Bật 7 đèn LED theo thang +12 dB/LED:</strong> mỗi LED tương ứng dịch lên 2 bit (<span class="math-inline">2<sup>2</sup> = 4× ≈ 12 dB</span>).</li></ol>
+<hr />
+<h2 id="4-m-x-t-ng-d-ng-code-trong-fpga-rtl-vu-m">4. Mổ xẻ từng dòng code trong <code>fpga/rtl/vu_meter.v</code></h2>
+<h3 id="ph-n-1-c-ng-giao-ti-p-tham-s-d-ng-5-15">Phần 1: Cổng giao tiếp &amp; tham số <button type="button" class="line-jump-btn" data-file-idx="0" data-start="5" data-end="15" title="Nhảy xuống phần mã nguồn đầy đủ và tô sáng dòng 5..15">Soi dòng 5–15</button></h3>
+<div class="code-block-wrap"><div class="code-block-bar"><span>Verilog RTL</span><button type="button" class="code-copy-btn">Chép code</button></div><pre><code><span class="tok-kw">module</span> vu_meter #(
+    <span class="tok-kw">parameter</span> N_LED     = <span class="tok-num">7</span>,
+    <span class="tok-kw">parameter</span> FIRST_BIT = <span class="tok-num">8</span>,
+    <span class="tok-kw">parameter</span> STEP      = <span class="tok-num">2</span>
+)(
+    <span class="tok-kw">input</span>  <span class="tok-type">wire</span>             clk,
+    <span class="tok-kw">input</span>  <span class="tok-type">wire</span>             rst,
+    <span class="tok-kw">input</span>  <span class="tok-type">wire</span> [<span class="tok-num">23</span>:<span class="tok-num">0</span>]      sample,      <span class="tok-cmt">// mau 24 bit bu 2</span>
+    <span class="tok-kw">input</span>  <span class="tok-type">wire</span>             valid,
+    <span class="tok-kw">output</span> <span class="tok-type">wire</span> [N_LED-<span class="tok-num">1</span>:<span class="tok-num">0</span>] bar
+);</code></pre></div>
+<ul><li><code>N_LED = 7</code>: Xuất ra thanh 7 đèn LED (<code>LED[6:0]</code> cho mic, <code>LED[14:8]</code> cho loa).</li><li><code>sample [23:0]</code>: Mẫu âm thanh 24-bit có dấu.</li><li><code>valid</code>: Xung rộng 1 chu kỳ clock báo &quot;vừa có 1 mẫu âm thanh mới tinh đến rồi!&quot; (48.828 lần/giây).</li><li><code>FIRST_BIT = 8</code>, <code>STEP = 2</code>: Ngưỡng sáng của LED thứ <code>i</code> là <span class="math-inline">2<sup>8 + 2i</sup></span>:<ul><li>LED 0 sáng khi <code>peak</code> <span class="math-inline">≥ 2<sup>8</sup> = 256</span></li><li>LED 1 sáng khi <code>peak</code> <span class="math-inline">≥ 2<sup>10</sup> = 1 024</span> (+12 dB)</li><li>LED 2 sáng khi <code>peak</code> <span class="math-inline">≥ 2<sup>12</sup> = 4 096</span> (+24 dB)</li><li>...</li><li>LED 6 sáng khi <code>peak</code> <span class="math-inline">≥ 2<sup>20</sup> = 1 048 576</span> (+72 dB — sát đỉnh 24-bit!).</li></ul></li></ul>
+<h3 id="ph-n-2-t-nh-tr-tuy-t-i-s-b-2-trong-1-d-n">Phần 2: Tính trị tuyệt đối số bù 2 trong 1 dòng <button type="button" class="line-jump-btn" data-file-idx="0" data-start="17" data-end="17" title="Nhảy xuống phần mã nguồn đầy đủ và tô sáng dòng 17..17">Soi dòng 17</button></h3>
+<div class="code-block-wrap"><div class="code-block-bar"><span>Verilog RTL</span><button type="button" class="code-copy-btn">Chép code</button></div><pre><code>    <span class="tok-type">wire</span> [<span class="tok-num">23</span>:<span class="tok-num">0</span>] mag = sample[<span class="tok-num">23</span>] ? (~sample + <span class="tok-num">24&#x27;d1</span>) : sample;</code></pre></div>
+<ul><li>Trong biểu diễn <strong>số có dấu bù 2 (2&#x27;s complement)</strong>:<ul><li>Bit cao nhất <code>sample[23]</code> chính là <strong>bit dấu</strong>: <code>0</code> = số dương, <code>1</code> = số âm.</li><li>Muốn đổi dấu một số âm (ví dụ <code>-5</code> → <code>+5</code>), công thức bù 2 là: <strong>đảo hết tất cả bit rồi cộng thêm 1</strong> (<code>~sample + 1</code>).</li></ul></li><li><strong>Ví dụ dễ kiểm tra bằng tay (4 bit cho gọn):</strong><ul><li>Số <code>-3</code> trong bù 2 là <code>4&#x27;b1101</code> (bit dấu = <code>1</code>).</li><li>Đảo bit: <code>~4&#x27;b1101 = 4&#x27;b0010</code> (= 2).</li><li>Cộng 1: <code>4&#x27;b0010 + 1 = 4&#x27;b0011</code> (= <strong>+3</strong>!).</li></ul></li><li>Vì đây là <code>wire</code> (mạch tổ hợp — ôn lại Bài 01!), <code>mag</code> luôn luôn là độ lớn dương của <code>sample</code> tức thì.</li></ul>
+<h3 id="ph-n-3-thanh-ghi-b-t-nh-r-i-m-t-theo-h-m">Phần 3: Thanh ghi bắt đỉnh &amp; rơi mượt theo hàm mũ <button type="button" class="line-jump-btn" data-file-idx="0" data-start="19" data-end="29" title="Nhảy xuống phần mã nguồn đầy đủ và tô sáng dòng 19..29">Soi dòng 19–29</button></h3>
+<div class="code-block-wrap"><div class="code-block-bar"><span>Verilog RTL</span><button type="button" class="code-copy-btn">Chép code</button></div><pre><code>    <span class="tok-type">reg</span> [<span class="tok-num">23</span>:<span class="tok-num">0</span>] peak = <span class="tok-num">24&#x27;d0</span>;
+    <span class="tok-kw">always</span> @(<span class="tok-kw">posedge</span> clk) <span class="tok-kw">begin</span>
+        <span class="tok-kw">if</span> (rst)
+            peak &lt;= <span class="tok-num">24&#x27;d0</span>;
+        <span class="tok-kw">else</span> <span class="tok-kw">if</span> (valid) <span class="tok-kw">begin</span>
+            <span class="tok-kw">if</span> (mag &gt; peak)
+                peak &lt;= mag;
+            <span class="tok-kw">else</span> <span class="tok-kw">if</span> (peak != <span class="tok-num">24&#x27;d0</span>)
+                peak &lt;= peak - (peak &gt;&gt; <span class="tok-num">12</span>) - <span class="tok-num">24&#x27;d1</span>;   <span class="tok-cmt">// giam dan ~84 ms</span>
+        <span class="tok-kw">end</span>
+    <span class="tok-kw">end</span></code></pre></div>
+<p>Đọc kỹ 3 nhánh bên trong <code>else if (valid)</code> (chỉ cập nhật mỗi khi có mẫu âm thanh mới — tức 48.828 lần/giây, chứ không cập nhật 100 triệu lần/giây!):</p>
+<ol><li><code>if (mag &gt; peak)</code>: Có âm thanh to hơn đỉnh hiện tại → <strong>nhảy vọt lên <code>mag</code> ngay lập tức</strong> (attack tức thời).</li><li><code>else if (peak != 24&#x27;d0)</code>: Âm thanh đang nhỏ đi → giảm <code>peak</code> một chút:<ul><li><code>peak &gt;&gt; 12</code> nghĩa là <code>peak / 4096</code> (ôn lại Bài 01: dịch phải 12 bit tốn <strong>0 cổng logic</strong> trong FPGA, chỉ nối lệch dây!).</li><li>Mỗi mẫu giảm <span class="math-inline">(1) / (4096)</span> giá trị hiện tại → hằng số thời gian rơi <span class="math-inline">τ ≈ (4096) / (48 828 Hz) ≈ <strong>83.9 ms</strong></span>!</li><li><strong>Tại sao phải trừ thêm <code>- 24&#x27;d1</code> ở cuối?</strong></li></ul></li></ol>
+<p>Hãy nghĩ xem: khi <code>peak</code> tụt xuống nhỏ hơn <code>4096</code> (ví dụ <code>peak = 3000</code>), phép dịch nguyên <code>3000 &gt;&gt; 12</code> sẽ bằng <code>0</code>! Nếu không có <code>- 24&#x27;d1</code>, <code>peak</code> sẽ bị kẹt mãi ở <code>3000</code> không bao giờ tắt về <code>0</code> được (LED0..1 sẽ sáng hoài kể cả khi phòng im phăng phắc!). Nhờ <code>- 24&#x27;d1</code>, nó rơi êm xuống tận <code>0</code> và tắt sạch đèn!</p>
+<h3 id="ph-n-4-generate-for-ph-p-or-thu-g-n-b-t-">Phần 4: <code>generate for</code> &amp; phép OR thu gọn <code>|</code> bật 7 LED <button type="button" class="line-jump-btn" data-file-idx="0" data-start="31" data-end="36" title="Nhảy xuống phần mã nguồn đầy đủ và tô sáng dòng 31..36">Soi dòng 31–36</button></h3>
+<div class="code-block-wrap"><div class="code-block-bar"><span>Verilog RTL</span><button type="button" class="code-copy-btn">Chép code</button></div><pre><code>    <span class="tok-type">genvar</span> i;
+    <span class="tok-kw">generate</span>
+        <span class="tok-kw">for</span> (i = <span class="tok-num">0</span>; i &lt; N_LED; i = i + <span class="tok-num">1</span>) <span class="tok-kw">begin</span> : g_bar
+            <span class="tok-kw">assign</span> bar[i] = |peak[<span class="tok-num">23</span>:FIRST_BIT + STEP*i];
+        <span class="tok-kw">end</span>
+    <span class="tok-kw">endgenerate</span></code></pre></div>
+<ul><li><strong>Lưu ý tư duy phần cứng:</strong> Vòng <code>for</code> trong <code>generate</code> <strong>KHÔNG chạy lần lượt lúc chip hoạt động</strong>! Vivado sẽ &quot;trải phẳng&quot; (unroll) nó ngay lúc biên dịch thành <strong>7 mạch song song riêng biệt</strong>:<ul><li><code>i = 0</code>: <code>assign bar[0] = |peak[23:8];</code>  (bằng <code>1</code> nếu bất kỳ bit nào từ 8..23 bằng <code>1</code>, tức <code>peak &gt;= 256</code>)</li><li><code>i = 1</code>: <code>assign bar[1] = |peak[23:10];</code> (tức <code>peak &gt;= 1024</code>)</li><li><code>i = 2</code>: <code>assign bar[2] = |peak[23:12];</code> (tức <code>peak &gt;= 4096</code>)</li><li>...</li><li><code>i = 6</code>: <code>assign bar[6] = |peak[23:20];</code> (tức <code>peak &gt;= 1048576</code>)</li></ul></li><li>So với việc dùng 7 bộ so sánh 24-bit (<code>peak &gt;= 24&#x27;d1048576</code>), việc dùng <code>|peak[23:k]</code> tiết kiệm hàng trăm LUT và chạy nhanh hơn nhiều!</li></ul>
+<hr />
+<h2 id="5-t-ki-m-tra-c-u-h-i-gi-m-kh-o">5. Tự kiểm tra &amp; Câu hỏi giám khảo</h2>
+<ol><li><strong>Vì sao phải có điều kiện <code>else if (valid)</code> thay vì giảm <code>peak</code> ở mọi xung <code>clk</code> 100 MHz?</strong><details class="qa-reveal"><summary>Xem giải thích đáp án</summary><div class="qa-reveal-body">Nếu giảm ở 100 MHz, thời gian rơi sẽ nhanh gấp ~2048 lần (chỉ còn 40 micro-giây!), mắt người không kịp thấy thanh LED sáng. Chờ xung <code>valid</code> (48.828 kHz) giúp thời gian rơi chuẩn ~84 ms.</div></details></li><li><strong>Tại sao phải trừ thêm <code>- 24&#x27;d1</code> trong dòng <code>peak &lt;= peak - (peak &gt;&gt; 12) - 24&#x27;d1;</code>?</strong><details class="qa-reveal"><summary>Xem giải thích đáp án</summary><div class="qa-reveal-body">Vì khi <code>peak &lt; 4096</code>, phép dịch nguyên <code>peak &gt;&gt; 12</code> ra <code>0</code>; nếu không trừ thêm <code>1</code>, <code>peak</code> sẽ bị kẹt vĩnh viễn ở giá trị &lt; 4096 và LED dưới không bao giờ tắt.</div></details></li><li><strong>Trong dự án này <code>vu_meter</code> được dùng mấy lần?</strong><details class="qa-reveal"><summary>Xem giải thích đáp án</summary><div class="qa-reveal-body"><strong>2 lần</strong> trong <code>voicebridge_top.v</code>: <code>u_vu_mic</code> cho <code>LED[6:0]</code> (đầu vào mic) và <code>u_vu_play</code> cho <code>LED[14:8]</code> (âm thanh đang phát loa). Chính nhờ vậy ở bài debug loa, nhìn <code>LED[14:8]</code> ta biết ngay dữ liệu âm thanh có tới được FPGA hay chưa!</div></details></li></ol>
+<hr />
+      </article>
+
+      
+    <section class="source-explorer" id="sourceExplorer" aria-label="Mã nguồn đầy đủ">
+      <div class="source-header">
+        <div>
+          <h2>Trình soi mã nguồn thật đầy đủ (bấm các nút "Soi dòng" phía trên để tô sáng)</h2>
+        </div>
+        <button type="button" class="btn" id="clearHighlightBtn">Bỏ tô sáng dòng</button>
+      </div>
+      <div class="source-tabs" role="tablist"><button type="button" class="source-tab active" role="tab" aria-selected="true">fpga/rtl/vu_meter.v (38 dòng)</button></div>
+      <div class="source-pane active" role="tabpanel"><div class="src-line" data-ln="1"><span class="src-ln">1</span><span class="src-code"><span class="tok-cmt">// ============================================================================</span></span></div><div class="src-line" data-ln="2"><span class="src-ln">2</span><span class="src-code"><span class="tok-cmt">// vu_meter.v - Do muc am luong (bat dinh, tu giam) va xuat ra thanh LED.</span></span></div><div class="src-line" data-ln="3"><span class="src-ln">3</span><span class="src-code"><span class="tok-cmt">// LED i sang khi dinh &gt;= 2^(FIRST_BIT + STEP*i). STEP = 2 -&gt; moi LED ~ 12 dB.</span></span></div><div class="src-line" data-ln="4"><span class="src-ln">4</span><span class="src-code"><span class="tok-cmt">// ============================================================================</span></span></div><div class="src-line" data-ln="5"><span class="src-ln">5</span><span class="src-code"><span class="tok-kw">module</span> vu_meter #(</span></div><div class="src-line" data-ln="6"><span class="src-ln">6</span><span class="src-code">    <span class="tok-kw">parameter</span> N_LED     = <span class="tok-num">7</span>,</span></div><div class="src-line" data-ln="7"><span class="src-ln">7</span><span class="src-code">    <span class="tok-kw">parameter</span> FIRST_BIT = <span class="tok-num">8</span>,</span></div><div class="src-line" data-ln="8"><span class="src-ln">8</span><span class="src-code">    <span class="tok-kw">parameter</span> STEP      = <span class="tok-num">2</span></span></div><div class="src-line" data-ln="9"><span class="src-ln">9</span><span class="src-code">)(</span></div><div class="src-line" data-ln="10"><span class="src-ln">10</span><span class="src-code">    <span class="tok-kw">input</span>  <span class="tok-type">wire</span>             clk,</span></div><div class="src-line" data-ln="11"><span class="src-ln">11</span><span class="src-code">    <span class="tok-kw">input</span>  <span class="tok-type">wire</span>             rst,</span></div><div class="src-line" data-ln="12"><span class="src-ln">12</span><span class="src-code">    <span class="tok-kw">input</span>  <span class="tok-type">wire</span> [<span class="tok-num">23</span>:<span class="tok-num">0</span>]      sample,      <span class="tok-cmt">// mau 24 bit bu 2</span></span></div><div class="src-line" data-ln="13"><span class="src-ln">13</span><span class="src-code">    <span class="tok-kw">input</span>  <span class="tok-type">wire</span>             valid,</span></div><div class="src-line" data-ln="14"><span class="src-ln">14</span><span class="src-code">    <span class="tok-kw">output</span> <span class="tok-type">wire</span> [N_LED-<span class="tok-num">1</span>:<span class="tok-num">0</span>] bar</span></div><div class="src-line" data-ln="15"><span class="src-ln">15</span><span class="src-code">);</span></div><div class="src-line" data-ln="16"><span class="src-ln">16</span><span class="src-code"> </span></div><div class="src-line" data-ln="17"><span class="src-ln">17</span><span class="src-code">    <span class="tok-type">wire</span> [<span class="tok-num">23</span>:<span class="tok-num">0</span>] mag = sample[<span class="tok-num">23</span>] ? (~sample + <span class="tok-num">24&#x27;d1</span>) : sample;</span></div><div class="src-line" data-ln="18"><span class="src-ln">18</span><span class="src-code"> </span></div><div class="src-line" data-ln="19"><span class="src-ln">19</span><span class="src-code">    <span class="tok-type">reg</span> [<span class="tok-num">23</span>:<span class="tok-num">0</span>] peak = <span class="tok-num">24&#x27;d0</span>;</span></div><div class="src-line" data-ln="20"><span class="src-ln">20</span><span class="src-code">    <span class="tok-kw">always</span> @(<span class="tok-kw">posedge</span> clk) <span class="tok-kw">begin</span></span></div><div class="src-line" data-ln="21"><span class="src-ln">21</span><span class="src-code">        <span class="tok-kw">if</span> (rst)</span></div><div class="src-line" data-ln="22"><span class="src-ln">22</span><span class="src-code">            peak &lt;= <span class="tok-num">24&#x27;d0</span>;</span></div><div class="src-line" data-ln="23"><span class="src-ln">23</span><span class="src-code">        <span class="tok-kw">else</span> <span class="tok-kw">if</span> (valid) <span class="tok-kw">begin</span></span></div><div class="src-line" data-ln="24"><span class="src-ln">24</span><span class="src-code">            <span class="tok-kw">if</span> (mag &gt; peak)</span></div><div class="src-line" data-ln="25"><span class="src-ln">25</span><span class="src-code">                peak &lt;= mag;</span></div><div class="src-line" data-ln="26"><span class="src-ln">26</span><span class="src-code">            <span class="tok-kw">else</span> <span class="tok-kw">if</span> (peak != <span class="tok-num">24&#x27;d0</span>)</span></div><div class="src-line" data-ln="27"><span class="src-ln">27</span><span class="src-code">                peak &lt;= peak - (peak &gt;&gt; <span class="tok-num">12</span>) - <span class="tok-num">24&#x27;d1</span>;   <span class="tok-cmt">// giam dan ~84 ms</span></span></div><div class="src-line" data-ln="28"><span class="src-ln">28</span><span class="src-code">        <span class="tok-kw">end</span></span></div><div class="src-line" data-ln="29"><span class="src-ln">29</span><span class="src-code">    <span class="tok-kw">end</span></span></div><div class="src-line" data-ln="30"><span class="src-ln">30</span><span class="src-code"> </span></div><div class="src-line" data-ln="31"><span class="src-ln">31</span><span class="src-code">    <span class="tok-type">genvar</span> i;</span></div><div class="src-line" data-ln="32"><span class="src-ln">32</span><span class="src-code">    <span class="tok-kw">generate</span></span></div><div class="src-line" data-ln="33"><span class="src-ln">33</span><span class="src-code">        <span class="tok-kw">for</span> (i = <span class="tok-num">0</span>; i &lt; N_LED; i = i + <span class="tok-num">1</span>) <span class="tok-kw">begin</span> : g_bar</span></div><div class="src-line" data-ln="34"><span class="src-ln">34</span><span class="src-code">            <span class="tok-kw">assign</span> bar[i] = |peak[<span class="tok-num">23</span>:FIRST_BIT + STEP*i];</span></div><div class="src-line" data-ln="35"><span class="src-ln">35</span><span class="src-code">        <span class="tok-kw">end</span></span></div><div class="src-line" data-ln="36"><span class="src-ln">36</span><span class="src-code">    <span class="tok-kw">endgenerate</span></span></div><div class="src-line" data-ln="37"><span class="src-ln">37</span><span class="src-code"> </span></div><div class="src-line" data-ln="38"><span class="src-ln">38</span><span class="src-code"><span class="tok-kw">endmodule</span></span></div></div>
+    </section>
+    
+      
+    <section class="quiz-section" id="quizSection" aria-label="Trắc nghiệm kiểm tra kiến thức">
+      <div class="quiz-head">
+        <h2>Kiểm tra nhanh kiến thức bài này (tự chấm điểm ngay)</h2>
+        <span class="quiz-score" id="quizScore">Điểm: 0 / 3</span>
+      </div>
+      
+        <div class="quiz-item" data-answer="1" data-explain="Với phép dịch số nguyên, mọi số nhỏ hơn 4096 khi dịch phải 12 bit đều cho 0, nên cần - 24&#x27;d1 để đèn tắt hẳn khi im lặng.">
+          <div class="quiz-q">Câu 1: Tại sao vu_meter.v phải trừ thêm 24&#x27;d1 trong biểu thức peak &lt;= peak - (peak &gt;&gt; 12) - 24&#x27;d1?</div>
+          <div class="quiz-opts"><button type="button" class="quiz-opt">A. Để giảm tốc độ sáng của đèn LED</button><button type="button" class="quiz-opt">B. Vì khi peak &lt; 4096 thì (peak &gt;&gt; 12) bằng 0; nếu không trừ thêm 1, peak sẽ kẹt mãi không bao giờ tắt về 0</button><button type="button" class="quiz-opt">C. Để tránh tràn số 24-bit</button></div>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        
+        <div class="quiz-item" data-answer="1" data-explain="Toán tử OR thu gọn trên lát cắt bit cao tạo thành bộ so sánh ngưỡng lũy thừa của 2 cực kỳ gọn nhẹ.">
+          <div class="quiz-q">Câu 2: Biểu thức |peak[23:10] trong vòng generate for mang ý nghĩa phần cứng gì?</div>
+          <div class="quiz-opts"><button type="button" class="quiz-opt">A. Chia peak cho 10</button><button type="button" class="quiz-opt">B. Kiểm tra nhanh peak &gt;= 2^10 (1024): chỉ cần bất kỳ bit nào từ bit 10 đến bit 23 bằng 1 là đèn sáng</button><button type="button" class="quiz-opt">C. Đảo ngược 14 bit cao của peak</button></div>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        
+        <div class="quiz-item" data-answer="1" data-explain="generate for trải phẳng (unroll) tại thời điểm tổng hợp thành 7 nhánh phần cứng song song thật.">
+          <div class="quiz-q">Câu 3: Vòng lặp generate for (i = 0; i &lt; 7; i = i + 1) trên FPGA hoạt động giống vòng for trong C không?</div>
+          <div class="quiz-opts"><button type="button" class="quiz-opt">A. Giống hệt: chạy tuần tự 7 nhịp clock</button><button type="button" class="quiz-opt">B. Khác hoàn toàn: nó đúc ra 7 mạch cổng OR vật lý tồn tại song song cùng lúc</button><button type="button" class="quiz-opt">C. Chỉ chạy trong mô phỏng testbench</button></div>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        
+    </section>
+    
+
+      <nav class="lesson-footer-nav" aria-label="Chuyển bài học">
+        <a class="footer-card" href="02-debounce.html"><span class="footer-card-dir">Bài trước</span><span class="footer-card-title">Bài 02: Chống rung nút bấm (debounce.v)</span></a>
+        <a class="footer-card" href="../VERILOG_BRAINSTORM_MAP.html"><span class="footer-card-dir">Toàn cảnh</span><span class="footer-card-title">Mở Sơ đồ Cây Brainstorm SVG</span></a>
+        <a class="footer-card" href="04-seven-seg-ctrl.html"><span class="footer-card-dir">Bài tiếp theo</span><span class="footer-card-title">Bài 04: LED 7 đoạn (seven_seg_ctrl.v)</span></a>
+      </nav>
+    </main>
+  </div>
+  <script src="assets/labs-part1.js"></script>
+  <script src="assets/course.js"></script>
+</body>
+</html>

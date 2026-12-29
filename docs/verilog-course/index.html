@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khóa học Verilog Tương tác từ Con Số 0 | VoiceBridge 2026</title>
+  <link rel="stylesheet" href="assets/course.css" />
+</head>
+<body>
+  
+    <div class="read-progress" id="readProgress" aria-hidden="true"></div>
+    <header class="site-header">
+      <div class="header-left">
+        <button type="button" class="btn btn-icon mobile-menu-btn" id="mobileMenuBtn" aria-label="Mở danh mục bài học" aria-expanded="false" aria-controls="courseSidebar">Menu</button>
+        <a class="brand-link" href="index.html">
+          <span class="brand-mark" aria-hidden="true">VB</span>
+          <span>Verilog VoiceBridge 2026</span>
+        </a>
+        <span class="header-crumb">/ Trang chủ Khóa học (13 Bài)</span>
+      </div>
+      <div class="header-actions">
+        <a class="btn" href="../VERILOG_BRAINSTORM_MAP.html">Sơ đồ Brainstorm</a>
+        <button type="button" class="btn" id="themeToggleBtn" aria-pressed="false">Chế độ Tối</button>
+      </div>
+    </header>
+    
+  <div class="course-shell">
+    
+    <aside class="sidebar" id="courseSidebar" aria-label="Danh mục khóa học Verilog">
+      <div class="sidebar-progress">
+        <div class="sp-row">
+          <span>Tiến độ khóa học</span>
+          <strong id="sidebarProgressText">0 / 13 (0%)</strong>
+        </div>
+        <div class="sp-track"><div class="sp-fill" id="sidebarProgressFill"></div></div>
+      </div>
+      
+      <ul class="nav-list">
+        <li>
+          <a class="nav-link active" href="index.html">
+            <span class="nav-num">00</span>
+            <span class="nav-title">Trang chủ Khóa học</span>
+          </a>
+        </li>
+        <li>
+          <a class="nav-link" href="../VERILOG_BRAINSTORM_MAP.html">
+            <span class="nav-num">MAP</span>
+            <span class="nav-title">Bản đồ Cây Brainstorm SVG</span>
+          </a>
+        </li>
+      </ul>
+    
+          <div>
+            <div class="nav-group-label"><span class="nav-branch-dot" style="background:var(--branch-root);"></span>Gốc rễ</div>
+            <ul class="nav-list"><li><a class="nav-link" href="01-goc-re-verilog.html" data-lesson-id="B01"><span class="nav-num">01</span><span class="nav-title">Gốc rễ Verilog &amp; Tư duy FPGA</span><span class="nav-done-mark" aria-label="Đã học xong">✓</span></a></li></ul>
+          </div>
+        
+          <div>
+            <div class="nav-group-label"><span class="nav-branch-dot" style="background:var(--branch-a);"></span>Nhánh A: Giao diện bo</div>
+            <ul class="nav-list"><li><a class="nav-link" href="02-debounce.html" data-lesson-id="A1"><span class="nav-num">02</span><span class="nav-title">Chống rung nút bấm (debounce.v)</span><span class="nav-done-mark" aria-label="Đã học xong">✓</span></a></li><li><a class="nav-link" href="03-vu-meter.html" data-lesson-id="A2"><span class="nav-num">03</span><span class="nav-title">Thanh LED đo âm lượng (vu_meter.v)</span><span class="nav-done-mark" aria-label="Đã học xong">✓</span></a></li><li><a class="nav-link" href="04-seven-seg-ctrl.html" data-lesson-id="A3"><span class="nav-num">04</span><span class="nav-title">LED 7 đoạn (seven_seg_ctrl.v)</span><span class="nav-done-mark" aria-label="Đã học xong">✓</span></a></li></ul>
+          </div>
+        
+          <div>
+            <div class="nav-group-label"><span class="nav-branch-dot" style="background:var(--branch-b);"></span>Nhánh B: PC UART & FIFO</div>
+            <ul class="nav-list"><li><a class="nav-link" href="05-uart-tx-rx.html" data-lesson-id="B1"><span class="nav-num">05</span><span class="nav-title">Phát &amp; nhận UART (uart_tx/rx.v)</span><span class="nav-done-mark" aria-label="Đã học xong">✓</span></a></li><li><a class="nav-link" href="06-uart-rx-demux.html" data-lesson-id="B2"><span class="nav-num">06</span><span class="nav-title">Tách gói tin UART (uart_rx_demux.v)</span><span class="nav-done-mark" aria-label="Đã học xong">✓</span></a></li><li><a class="nav-link" href="07-audio-player.html" data-lesson-id="B3"><span class="nav-num">07</span><span class="nav-title">Bộ đệm loa FIFO (audio_player.v)</span><span class="nav-done-mark" aria-label="Đã học xong">✓</span></a></li><li><a class="nav-link" href="08-audio-uart-streamer.html" data-lesson-id="B4"><span class="nav-num">08</span><span class="nav-title">Gửi Mic &amp; Arbiter (audio_uart_streamer.v)</span><span class="nav-done-mark" aria-label="Đã học xong">✓</span></a></li></ul>
+          </div>
+        
+          <div>
+            <div class="nav-group-label"><span class="nav-branch-dot" style="background:var(--branch-c);"></span>Nhánh C: Âm thanh I2S</div>
+            <ul class="nav-list"><li><a class="nav-link" href="09-i2s-master.html" data-lesson-id="C1"><span class="nav-num">09</span><span class="nav-title">Âm thanh I2S song công (i2s_master.v)</span><span class="nav-done-mark" aria-label="Đã học xong">✓</span></a></li></ul>
+          </div>
+        
+          <div>
+            <div class="nav-group-label"><span class="nav-branch-dot" style="background:var(--branch-d);"></span>Nhánh D: I2C & LCD1602</div>
+            <ul class="nav-list"><li><a class="nav-link" href="10-i2c-master.html" data-lesson-id="D1"><span class="nav-num">10</span><span class="nav-title">Giao tiếp I2C Open-Drain (i2c_master.v)</span><span class="nav-done-mark" aria-label="Đã học xong">✓</span></a></li><li><a class="nav-link" href="11-lcd1602-i2c.html" data-lesson-id="D2"><span class="nav-num">11</span><span class="nav-title">Điều khiển LCD1602 (lcd1602_i2c.v)</span><span class="nav-done-mark" aria-label="Đã học xong">✓</span></a></li></ul>
+          </div>
+        
+          <div>
+            <div class="nav-group-label"><span class="nav-branch-dot" style="background:var(--branch-e);"></span>Hội tụ & Kiểm chứng</div>
+            <ul class="nav-list"><li><a class="nav-link" href="12-top-va-xdc.html" data-lesson-id="E1"><span class="nav-num">12</span><span class="nav-title">Ghép toàn mạch Top &amp; File XDC</span><span class="nav-done-mark" aria-label="Đã học xong">✓</span></a></li><li><a class="nav-link" href="13-testbench.html" data-lesson-id="E2"><span class="nav-num">13</span><span class="nav-title">5 file Testbench (fpga/sim/tb_*.v)</span><span class="nav-done-mark" aria-label="Đã học xong">✓</span></a></li></ul>
+          </div>
+        
+    </aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+    
+    <main class="main-content">
+      <section class="lesson-hero">
+        <div class="hero-meta-row">
+          <span class="branch-tag" style="border-color:var(--brand);color:var(--brand);">TRUNG TÂM HỌC VERILOG OFFLINE</span>
+          <span class="meta-chip">12 file RTL (.v)</span>
+          <span class="meta-chip">1 file ràng buộc (.xdc)</span>
+          <span class="meta-chip">5 file Testbench</span>
+        </div>
+        <h1>Khóa học Verilog từ Con Số 0: Giải mã 100% mã nguồn FPGA VoiceBridge 2026</h1>
+        <p class="hero-desc">
+          Toàn bộ 13 bài giảng được dựng thành từng trang web tương tác chạy trực tiếp trên trình duyệt không cần mạng.
+          Mỗi bài đều có <strong>phòng thí nghiệm mô phỏng phần cứng sống động</strong>, giải thích cặn kẽ từng khái niệm từ gốc rễ,
+          nút <strong>Soi dòng</strong> tô sáng ngay mã nguồn Verilog thật và bộ trắc nghiệm tự chấm điểm.
+        </p>
+        <div class="sidebar-progress" style="max-width:460px;margin-bottom:16px;">
+          <div class="sp-row">
+            <span id="hubProgressText">Đã hoàn thành 0 / 13 bài (0%)</span>
+            <span style="font-size:0.78rem;color:var(--ink-muted);">Tự động đồng bộ với Sơ đồ Brainstorm</span>
+          </div>
+          <div class="sp-track"><div class="sp-fill" id="hubProgressFill"></div></div>
+        </div>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" id="hubResumeBtn">Bắt đầu / Học tiếp bài chưa xong</button>
+          <a class="btn btn-accent" href="../VERILOG_BRAINSTORM_MAP.html">Mở Sơ đồ Cây Brainstorm SVG</a>
+          <a class="btn" href="01-goc-re-verilog.html">Vào thẳng Bài 01 (Gốc rễ)</a>
+          <a class="btn" href="README.md" target="_blank">Bản gốc README.md</a>
+        </div>
+      </section>
+
+      <div class="hub-search-row">
+        <label for="hubSearchInput" style="position:absolute;left:-9999px;">Tìm nhanh bài học hoặc tên file Verilog</label>
+        <input type="search" id="hubSearchInput" class="hub-search-input" placeholder="Tìm nhanh theo tên file hoặc kiến thức (ví dụ: debounce, FIFO, I2S, Open-Drain, 0x3F, XDC)..." />
+      </div>
+      <div id="hubEmptySearch" class="lab-log" style="display:none;margin-bottom:20px;">
+        <strong>Không tìm thấy bài học khớp từ khóa.</strong> Thử tìm theo tên file như <code>uart_tx</code>, <code>audio_player</code>, <code>i2c_master</code> hoặc xóa ô tìm kiếm để hiện lại đủ 13 bài.
+      </div>
+
+      
+        <section class="hub-branch-section">
+          <h2 class="hub-branch-title">
+            <span class="nav-branch-dot" style="width:12px;height:12px;background:var(--branch-root);"></span>
+            Gốc rễ: Bắt đầu từ con số 0
+          </h2>
+          <p style="margin:0 0 12px;color:var(--ink-dim);font-size:0.92rem;">Mọi nhánh phía sau đều dựa trên 10 viên gạch nền tảng ở Bài 01.</p>
+          <div class="hub-cards">
+            <a class="hub-card" href="01-goc-re-verilog.html" data-lesson-id="B01">
+              <div class="hub-card-top">
+                <span style="color:var(--branch-root);font-weight:700;">Bài 01 · Cơ bản</span>
+                <span>~15 phút</span>
+              </div>
+              <div class="hub-card-title">Gốc rễ Verilog &amp; Tư duy FPGA</div>
+              <div class="hub-card-file">10 nền tảng Verilog chung</div>
+              <div class="hub-card-desc">Phá bỏ tư duy chạy từng dòng của CPU để nắm tư duy mạch chạy song song trên Basys 3 và 10 khối cú pháp xuất hiện trong mọi file Verilog.</div>
+              <div class="hub-card-top" style="margin-top:auto;padding-top:6px;border-top:1px solid var(--border);">
+                <span>Gốc rễ</span>
+                <span style="color:var(--brand);font-weight:700;">Mở bài web</span>
+              </div>
+            </a>
+            </div>
+        </section>
+        
+        <section class="hub-branch-section">
+          <h2 class="hub-branch-title">
+            <span class="nav-branch-dot" style="width:12px;height:12px;background:var(--branch-a);"></span>
+            Nhánh A: Giao diện bo Basys 3 (Dễ nhất)
+          </h2>
+          <p style="margin:0 0 12px;color:var(--ink-dim);font-size:0.92rem;">Lọc nút bấm, thanh LED đo âm lượng VU và bảng 4 LED 7 đoạn.</p>
+          <div class="hub-cards">
+            <a class="hub-card" href="02-debounce.html" data-lesson-id="A1">
+              <div class="hub-card-top">
+                <span style="color:var(--branch-a);font-weight:700;">Bài 02 · Cơ bản</span>
+                <span>~10 phút</span>
+              </div>
+              <div class="hub-card-title">Chống rung nút bấm (debounce.v)</div>
+              <div class="hub-card-file">debounce.v</div>
+              <div class="hub-card-desc">Giải mã trọn vẹn 37 dòng của debounce.v: chống metastability bằng mạch 2-FF và lọc nhiễu rung cơ học 10 ms cho 8 nút/switch trên Basys 3.</div>
+              <div class="hub-card-top" style="margin-top:auto;padding-top:6px;border-top:1px solid var(--border);">
+                <span>Kế thừa: Bài 01</span>
+                <span style="color:var(--brand);font-weight:700;">Mở bài web</span>
+              </div>
+            </a>
+            
+            <a class="hub-card" href="03-vu-meter.html" data-lesson-id="A2">
+              <div class="hub-card-top">
+                <span style="color:var(--branch-a);font-weight:700;">Bài 03 · Cơ bản</span>
+                <span>~12 phút</span>
+              </div>
+              <div class="hub-card-title">Thanh LED đo âm lượng (vu_meter.v)</div>
+              <div class="hub-card-file">vu_meter.v</div>
+              <div class="hub-card-desc">Biến mẫu âm thanh 24-bit có dấu từ Micro/Loa thành 7 đèn LED nhảy mượt theo thang dB logarit bằng dịch bit và vòng lặp generate for.</div>
+              <div class="hub-card-top" style="margin-top:auto;padding-top:6px;border-top:1px solid var(--border);">
+                <span>Kế thừa: Bài 01, Bài 02</span>
+                <span style="color:var(--brand);font-weight:700;">Mở bài web</span>
+              </div>
+            </a>
+            
+            <a class="hub-card" href="04-seven-seg-ctrl.html" data-lesson-id="A3">
+              <div class="hub-card-top">
+                <span style="color:var(--branch-a);font-weight:700;">Bài 04 · Trung bình</span>
+                <span>~18 phút</span>
+              </div>
+              <div class="hub-card-title">LED 7 đoạn (seven_seg_ctrl.v)</div>
+              <div class="hub-card-file">seven_seg_ctrl.v</div>
+              <div class="hub-card-desc">Làm chủ mạch tổ hợp always @(*) chống Latch, hàm function đổi nhị phân sang BCD không tốn phép chia và kỹ thuật quét 4 bóng LED active-low.</div>
+              <div class="hub-card-top" style="margin-top:auto;padding-top:6px;border-top:1px solid var(--border);">
+                <span>Kế thừa: Bài 01, Bài 02, Bài 03</span>
+                <span style="color:var(--brand);font-weight:700;">Mở bài web</span>
+              </div>
+            </a>
+            </div>
+        </section>
+        
+        <section class="hub-branch-section">
+          <h2 class="hub-branch-title">
+            <span class="nav-branch-dot" style="width:12px;height:12px;background:var(--branch-b);"></span>
+            Nhánh B: Giao tiếp PC 2 Mbaud &amp; Bộ đệm loa FIFO
+          </h2>
+          <p style="margin:0 0 12px;color:var(--ink-dim);font-size:0.92rem;">Truyền nhận UART, tách 5 loại gói tin, FIFO BRAM 8192 mẫu và Arbiter 4 cấp.</p>
+          <div class="hub-cards">
+            <a class="hub-card" href="05-uart-tx-rx.html" data-lesson-id="B1">
+              <div class="hub-card-top">
+                <span style="color:var(--branch-b);font-weight:700;">Bài 05 · Trung bình</span>
+                <span>~18 phút</span>
+              </div>
+              <div class="hub-card-title">Phát &amp; nhận UART (uart_tx/rx.v)</div>
+              <div class="hub-card-file">uart_tx.v, uart_rx.v</div>
+              <div class="hub-card-desc">Đọc hiểu trọn vẹn cả hai bộ phát và thu 2,000,000 bit/giây qua USB-UART: thanh ghi dịch LSB trước, FSM 4 trạng thái và kỹ thuật lấy mẫu giữa bit.</div>
+              <div class="hub-card-top" style="margin-top:auto;padding-top:6px;border-top:1px solid var(--border);">
+                <span>Kế thừa: Bài 01, Bài 02</span>
+                <span style="color:var(--brand);font-weight:700;">Mở bài web</span>
+              </div>
+            </a>
+            
+            <a class="hub-card" href="06-uart-rx-demux.html" data-lesson-id="B2">
+              <div class="hub-card-top">
+                <span style="color:var(--branch-b);font-weight:700;">Bài 06 · Trung bình</span>
+                <span>~20 phút</span>
+              </div>
+              <div class="hub-card-title">Tách gói tin UART (uart_rx_demux.v)</div>
+              <div class="hub-card-file">uart_rx_demux.v</div>
+              <div class="hub-card-desc">Giải mã cơ chế phân luồng 5 loại bản tin trên cùng một sợi dây UART từ PC (Audio 21-bit, Flush, 32 ký tự LCD, Status, Latency) không bao giờ treo mạch.</div>
+              <div class="hub-card-top" style="margin-top:auto;padding-top:6px;border-top:1px solid var(--border);">
+                <span>Kế thừa: Bài 01, Bài 05</span>
+                <span style="color:var(--brand);font-weight:700;">Mở bài web</span>
+              </div>
+            </a>
+            
+            <a class="hub-card" href="07-audio-player.html" data-lesson-id="B3">
+              <div class="hub-card-top">
+                <span style="color:var(--branch-b);font-weight:700;">Bài 07 · Trung bình-Khá</span>
+                <span>~22 phút</span>
+              </div>
+              <div class="hub-card-title">Bộ đệm loa FIFO (audio_player.v)</div>
+              <div class="hub-card-file">audio_player.v</div>
+              <div class="hub-card-desc">Học cách gọi module con, thiết kế bộ đệm vòng 8192 x 24-bit trên Block RAM Artix-7, xử lý độ trễ đọc 1 chu kỳ và cơ chế điều tiết dòng Credit.</div>
+              <div class="hub-card-top" style="margin-top:auto;padding-top:6px;border-top:1px solid var(--border);">
+                <span>Kế thừa: Bài 05, Bài 06</span>
+                <span style="color:var(--brand);font-weight:700;">Mở bài web</span>
+              </div>
+            </a>
+            
+            <a class="hub-card" href="08-audio-uart-streamer.html" data-lesson-id="B4">
+              <div class="hub-card-top">
+                <span style="color:var(--branch-b);font-weight:700;">Bài 08 · Khá</span>
+                <span>~22 phút</span>
+              </div>
+              <div class="hub-card-title">Gửi Mic &amp; Arbiter (audio_uart_streamer.v)</div>
+              <div class="hub-card-file">audio_uart_streamer.v</div>
+              <div class="hub-card-desc">Hiểu nghệ thuật ghép 4 luồng dữ liệu lên PC (Mic 48.8 kHz, Credit, Nút bấm, Trạng thái LCD/FIFO) qua chứng minh toán học 1500 + 500 = 2000 &lt; 2048 clock.</div>
+              <div class="hub-card-top" style="margin-top:auto;padding-top:6px;border-top:1px solid var(--border);">
+                <span>Kế thừa: Bài 05, Bài 07</span>
+                <span style="color:var(--brand);font-weight:700;">Mở bài web</span>
+              </div>
+            </a>
+            </div>
+        </section>
+        
+        <section class="hub-branch-section">
+          <h2 class="hub-branch-title">
+            <span class="nav-branch-dot" style="width:12px;height:12px;background:var(--branch-c);"></span>
+            Nhánh C: Giao tiếp âm thanh số I2S song công
+          </h2>
+          <p style="margin:0 0 12px;color:var(--ink-dim);font-size:0.92rem;">Sinh xung 3.125 MHz, thu Micro INMP441 và phát Loa MAX98357A cùng lúc.</p>
+          <div class="hub-cards">
+            <a class="hub-card" href="09-i2s-master.html" data-lesson-id="C1">
+              <div class="hub-card-top">
+                <span style="color:var(--branch-c);font-weight:700;">Bài 09 · Trung bình-Khá</span>
+                <span>~20 phút</span>
+              </div>
+              <div class="hub-card-title">Âm thanh I2S song công (i2s_master.v)</div>
+              <div class="hub-card-file">i2s_master.v</div>
+              <div class="hub-card-desc">Thiết kế 1 miền xung nhịp duy nhất bằng sck_rise/sck_fall, hiểu độ trễ MSB đúng 1 nhịp SCK và cách thu INMP441 cùng phát MAX98357A song song.</div>
+              <div class="hub-card-top" style="margin-top:auto;padding-top:6px;border-top:1px solid var(--border);">
+                <span>Kế thừa: Bài 01, Bài 02, Bài 05</span>
+                <span style="color:var(--brand);font-weight:700;">Mở bài web</span>
+              </div>
+            </a>
+            </div>
+        </section>
+        
+        <section class="hub-branch-section">
+          <h2 class="hub-branch-title">
+            <span class="nav-branch-dot" style="width:12px;height:12px;background:var(--branch-d);"></span>
+            Nhánh D: Bus I2C Open-Drain &amp; Màn hình LCD1602
+          </h2>
+          <p style="margin:0 0 12px;color:var(--ink-dim);font-size:0.92rem;">Cực máng hở 1&#x27;bz, cứu bus 9 xung SCL, tự dò 0x27 sang 0x3F và Double-Buffer.</p>
+          <div class="hub-cards">
+            <a class="hub-card" href="10-i2c-master.html" data-lesson-id="D1">
+              <div class="hub-card-top">
+                <span style="color:var(--branch-d);font-weight:700;">Bài 10 · Khá</span>
+                <span>~24 phút</span>
+              </div>
+              <div class="hub-card-title">Giao tiếp I2C Open-Drain (i2c_master.v)</div>
+              <div class="hub-card-file">i2c_master.v</div>
+              <div class="hub-card-desc">Hiểu cơ chế kéo 0V / thả 1&#x27;bz không bao giờ chập nguồn, chia 1 bit I2C 100 kHz thành 4 pha chính xác, đọc ACK/NACK và tự giải cứu bus bị kẹt.</div>
+              <div class="hub-card-top" style="margin-top:auto;padding-top:6px;border-top:1px solid var(--border);">
+                <span>Kế thừa: Bài 01, Bài 02, Bài 05</span>
+                <span style="color:var(--brand);font-weight:700;">Mở bài web</span>
+              </div>
+            </a>
+            
+            <a class="hub-card" href="11-lcd1602-i2c.html" data-lesson-id="D2">
+              <div class="hub-card-top">
+                <span style="color:var(--branch-d);font-weight:700;">Bài 11 · Nâng cao</span>
+                <span>~28 phút</span>
+              </div>
+              <div class="hub-card-title">Điều khiển LCD1602 (lcd1602_i2c.v)</div>
+              <div class="hub-card-file">lcd1602_i2c.v</div>
+              <div class="hub-card-desc">Chinh phục module phức tạp nhất dự án (347 dòng): đóng gói PCF8574, kỹ thuật bộ đệm kép chống xé dòng, task + ret_state và cơ chế tự dò địa chỉ cắm nóng.</div>
+              <div class="hub-card-top" style="margin-top:auto;padding-top:6px;border-top:1px solid var(--border);">
+                <span>Kế thừa: Bài 06, Bài 07, Bài 10</span>
+                <span style="color:var(--brand);font-weight:700;">Mở bài web</span>
+              </div>
+            </a>
+            </div>
+        </section>
+        
+        <section class="hub-branch-section">
+          <h2 class="hub-branch-title">
+            <span class="nav-branch-dot" style="width:12px;height:12px;background:var(--branch-e);"></span>
+            Hội tụ toàn mạch &amp; Kiểm chứng mô phỏng
+          </h2>
+          <p style="margin:0 0 12px;color:var(--ink-dim);font-size:0.92rem;">Đấu nối cả 11 khối con, đọc hiểu file gán chân .xdc và 5 file testbench tự chấm.</p>
+          <div class="hub-cards">
+            <a class="hub-card" href="12-top-va-xdc.html" data-lesson-id="E1">
+              <div class="hub-card-top">
+                <span style="color:var(--branch-e);font-weight:700;">Bài 12 · Tổng hợp</span>
+                <span>~25 phút</span>
+              </div>
+              <div class="hub-card-title">Ghép toàn mạch Top &amp; File XDC</div>
+              <div class="hub-card-file">voicebridge_top.v, voicebridge_basys3.xdc</div>
+              <div class="hub-card-desc">Hội tụ cả 4 nhánh thành con chip VoiceBridge hoàn chỉnh: Power-On Reset tự động, cổng hai chiều inout/IOBUF và đọc hiểu 100% ràng buộc vật lý trong .xdc.</div>
+              <div class="hub-card-top" style="margin-top:auto;padding-top:6px;border-top:1px solid var(--border);">
+                <span>Kế thừa: Bài 04, Bài 07, Bài 08, Bài 09, Bài 11</span>
+                <span style="color:var(--brand);font-weight:700;">Mở bài web</span>
+              </div>
+            </a>
+            
+            <a class="hub-card" href="13-testbench.html" data-lesson-id="E2">
+              <div class="hub-card-top">
+                <span style="color:var(--branch-e);font-weight:700;">Bài 13 · Kiểm chứng</span>
+                <span>~22 phút</span>
+              </div>
+              <div class="hub-card-title">5 file Testbench (fpga/sim/tb_*.v)</div>
+              <div class="hub-card-file">tb_i2s_master.v, tb_audio_player.v, tb_audio_uart_streamer.v, tb_lcd1602_i2c.v, tb_voicebridge_top.v</div>
+              <div class="hub-card-desc">Phân biệt mã tổng hợp phần cứng (RTL) với mã mô phỏng (Testbench), hiểu initial, #delay, wait, tri1, !== và kịch bản kiểm chứng PASS 5/5 trước khi nạp mạch thật.</div>
+              <div class="hub-card-top" style="margin-top:auto;padding-top:6px;border-top:1px solid var(--border);">
+                <span>Kế thừa: Bài 12</span>
+                <span style="color:var(--brand);font-weight:700;">Mở bài web</span>
+              </div>
+            </a>
+            </div>
+        </section>
+        
+
+      <section class="lesson-article" style="margin-top:20px;">
+        <h2>Cách học nhanh nhất để làm chủ mạch và trả lời Giám khảo Vòng 1</h2>
+        <ol>
+          <li><strong>Đi theo đúng lộ trình 01 đến 13:</strong> Bắt đầu từ <a href="01-goc-re-verilog.html">Bài 01 (Gốc rễ)</a>, sau đó đi lần lượt Nhánh A (dễ nhất) rồi Nhánh B, C, D, Hội tụ và Kiểm chứng.</li>
+          <li><strong>Nghịch phòng thí nghiệm trước khi đọc code:</strong> Ở đầu mỗi bài đều có bộ mô phỏng chạy thật ngay trong trình duyệt. Bấm thử vài lần để thấy tín hiệu đổi thế nào trước khi đọc mã Verilog.</li>
+          <li><strong>Bấm nút "Soi dòng" trong lúc đọc:</strong> Mọi mốc <code>(Dòng X–Y)</code> đều là nút bấm sống. Bấm vào là trang tự trượt xuống phần mã nguồn thật ở cuối bài và tô sáng đúng các dòng đó.</li>
+          <li><strong>Đánh dấu hoàn thành từng bài:</strong> Tiến độ được lưu tự động trong trình duyệt và đồng bộ thẳng với bản đồ <a href="../VERILOG_BRAINSTORM_MAP.html">VERILOG_BRAINSTORM_MAP.html</a>.</li>
+        </ol>
+      </section>
+    </main>
+  </div>
+  <script src="assets/course.js"></script>
+</body>
+</html>

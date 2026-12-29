@@ -110,6 +110,8 @@ Toàn bộ chân cắm dưới đây khớp 100% với [voicebridge_basys3.xdc](
 - `voicebridge/` — Server Python (DSP lọc nhiễu bằng NumPy, PyAV resampler, Adaptive VAD + khóa chống vọng âm, Argos Translate offline, MyMemory API, Google Web Speech / `faster-whisper`, Windows SAPI5 `pyttsx3`, giao diện Web offline).
 - `docs/HUONG_DAN_VA_BAO_VE.md` — Hướng dẫn nối dây, vận hành, xử lý sự cố và Q&A bảo vệ trước ban giám khảo.
 - `docs/SO_DO_DAU_DAY.html` — Sơ đồ đấu dây tương tác mở offline trực tiếp trên trình duyệt.
+- [docs/verilog-course/index.html](docs/verilog-course/index.html) — **Trang Web Khóa học Verilog từ con số 0 (14 trang tương tác offline)**: mở trực tiếp bằng trình duyệt Chrome/Edge, có sẵn phòng thí nghiệm mô phỏng phần cứng từng bài, nút soi dòng mã nguồn thật và trắc nghiệm tự chấm điểm (bản Markdown gốc ở [docs/verilog-course/README.md](docs/verilog-course/README.md)).
+- [docs/VERILOG_BRAINSTORM_MAP.html](docs/VERILOG_BRAINSTORM_MAP.html) — Bản đồ cây Brainstorm khóa học Verilog tương tác mở offline (bấm từng ô mở thẳng trang web bài giảng & tự đồng bộ tiến độ học).
 
 ## Chạy nhanh
 

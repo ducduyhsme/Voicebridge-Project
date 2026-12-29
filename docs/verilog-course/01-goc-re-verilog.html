@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài 01 (Gốc rễ): Tư duy phần cứng FPGA &amp; 10 khái niệm Verilog cốt lõi | VoiceBridge 2026</title>
+  <link rel="stylesheet" href="assets/course.css" />
+</head>
+<body data-current-lesson="B01" data-lab-id="lab01">
+  
+    <div class="read-progress" id="readProgress" aria-hidden="true"></div>
+    <header class="site-header">
+      <div class="header-left">
+        <button type="button" class="btn btn-icon mobile-menu-btn" id="mobileMenuBtn" aria-label="Mở danh mục bài học" aria-expanded="false" aria-controls="courseSidebar">Menu</button>
+        <a class="brand-link" href="index.html">
+          <span class="brand-mark" aria-hidden="true">VB</span>
+          <span>Verilog VoiceBridge 2026</span>
+        </a>
+        <span class="header-crumb">/ Bài 01: Gốc rễ Verilog &amp; Tư duy FPGA</span>
+      </div>
+      <div class="header-actions">
+        <a class="btn" href="../VERILOG_BRAINSTORM_MAP.html">Sơ đồ Brainstorm</a>
+        <button type="button" class="btn" id="themeToggleBtn" aria-pressed="false">Chế độ Tối</button>
+      </div>
+    </header>
+    
+  <div class="course-shell">
+    
+    <aside class="sidebar" id="courseSidebar" aria-label="Danh mục khóa học Verilog">
+      <div class="sidebar-progress">
+        <div class="sp-row">
+          <span>Tiến độ khóa học</span>
+          <strong id="sidebarProgressText">0 / 13 (0%)</strong>
+        </div>
+        <div class="sp-track"><div class="sp-fill" id="sidebarProgressFill"></div></div>
+      </div>
+      
+      <ul class="nav-list">
+        <li>
+          <a class="nav-link" href="index.html">
+            <span class="nav-num">00</span>
+            <span class="nav-title">Trang chủ Khóa học</span>
+          </a>
+        </li>
+        <li>
+          <a class="nav-link" href="../VERILOG_BRAINSTORM_MAP.html">
+            <span class="nav-num">MAP</span>
+            <span class="nav-title">Bản đồ Cây Brainstorm SVG</span>
+          </a>
+        </li>
+      </ul>
+    
+          <div>
+            <div class="nav-group-label"><span class="nav-branch-dot" style="background:var(--branch-root);"></span>Gốc rễ</div>
+            <ul class="nav-list"><li><a class="nav-link active" href="01-goc-re-verilog.html" data-lesson-id="B01"><span class="nav-num">01</span><span class="nav-title">Gốc rễ Verilog &amp; Tư duy FPGA</span><span class="nav-done-mark" aria-label="Đã học xong">✓</span></a></li></ul>
+          </div>
+        
+          <div>
+            <div class="nav-group-label"><span class="nav-branch-dot" style="background:var(--branch-a);"></span>Nhánh A: Giao diện bo</div>
+            <ul class="nav-list"><li><a class="nav-link" href="02-debounce.html" data-lesson-id="A1"><span class="nav-num">02</span><span class="nav-title">Chống rung nút bấm (debounce.v)</span><span class="nav-done-mark" aria-label="Đã học xong">✓</span></a></li><li><a class="nav-link" href="03-vu-meter.html" data-lesson-id="A2"><span class="nav-num">03</span><span class="nav-title">Thanh LED đo âm lượng (vu_meter.v)</span><span class="nav-done-mark" aria-label="Đã học xong">✓</span></a></li><li><a class="nav-link" href="04-seven-seg-ctrl.html" data-lesson-id="A3"><span class="nav-num">04</span><span class="nav-title">LED 7 đoạn (seven_seg_ctrl.v)</span><span class="nav-done-mark" aria-label="Đã học xong">✓</span></a></li></ul>
+          </div>
+        
+          <div>
+            <div class="nav-group-label"><span class="nav-branch-dot" style="background:var(--branch-b);"></span>Nhánh B: PC UART & FIFO</div>
+            <ul class="nav-list"><li><a class="nav-link" href="05-uart-tx-rx.html" data-lesson-id="B1"><span class="nav-num">05</span><span class="nav-title">Phát &amp; nhận UART (uart_tx/rx.v)</span><span class="nav-done-mark" aria-label="Đã học xong">✓</span></a></li><li><a class="nav-link" href="06-uart-rx-demux.html" data-lesson-id="B2"><span class="nav-num">06</span><span class="nav-title">Tách gói tin UART (uart_rx_demux.v)</span><span class="nav-done-mark" aria-label="Đã học xong">✓</span></a></li><li><a class="nav-link" href="07-audio-player.html" data-lesson-id="B3"><span class="nav-num">07</span><span class="nav-title">Bộ đệm loa FIFO (audio_player.v)</span><span class="nav-done-mark" aria-label="Đã học xong">✓</span></a></li><li><a class="nav-link" href="08-audio-uart-streamer.html" data-lesson-id="B4"><span class="nav-num">08</span><span class="nav-title">Gửi Mic &amp; Arbiter (audio_uart_streamer.v)</span><span class="nav-done-mark" aria-label="Đã học xong">✓</span></a></li></ul>
+          </div>
+        
+          <div>
+            <div class="nav-group-label"><span class="nav-branch-dot" style="background:var(--branch-c);"></span>Nhánh C: Âm thanh I2S</div>
+            <ul class="nav-list"><li><a class="nav-link" href="09-i2s-master.html" data-lesson-id="C1"><span class="nav-num">09</span><span class="nav-title">Âm thanh I2S song công (i2s_master.v)</span><span class="nav-done-mark" aria-label="Đã học xong">✓</span></a></li></ul>
+          </div>
+        
+          <div>
+            <div class="nav-group-label"><span class="nav-branch-dot" style="background:var(--branch-d);"></span>Nhánh D: I2C & LCD1602</div>
+            <ul class="nav-list"><li><a class="nav-link" href="10-i2c-master.html" data-lesson-id="D1"><span class="nav-num">10</span><span class="nav-title">Giao tiếp I2C Open-Drain (i2c_master.v)</span><span class="nav-done-mark" aria-label="Đã học xong">✓</span></a></li><li><a class="nav-link" href="11-lcd1602-i2c.html" data-lesson-id="D2"><span class="nav-num">11</span><span class="nav-title">Điều khiển LCD1602 (lcd1602_i2c.v)</span><span class="nav-done-mark" aria-label="Đã học xong">✓</span></a></li></ul>
+          </div>
+        
+          <div>
+            <div class="nav-group-label"><span class="nav-branch-dot" style="background:var(--branch-e);"></span>Hội tụ & Kiểm chứng</div>
+            <ul class="nav-list"><li><a class="nav-link" href="12-top-va-xdc.html" data-lesson-id="E1"><span class="nav-num">12</span><span class="nav-title">Ghép toàn mạch Top &amp; File XDC</span><span class="nav-done-mark" aria-label="Đã học xong">✓</span></a></li><li><a class="nav-link" href="13-testbench.html" data-lesson-id="E2"><span class="nav-num">13</span><span class="nav-title">5 file Testbench (fpga/sim/tb_*.v)</span><span class="nav-done-mark" aria-label="Đã học xong">✓</span></a></li></ul>
+          </div>
+        
+    </aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+    
+    <main class="main-content">
+      <section class="lesson-hero">
+        <div class="hero-meta-row">
+          <span class="branch-tag" style="border-color:var(--branch-root);color:var(--branch-root);">Gốc rễ</span>
+          <span class="meta-chip">Cơ bản</span>
+          <span class="meta-chip">~15 phút</span>
+          
+        </div>
+        <h1>Bài 01 (Gốc rễ): Tư duy phần cứng FPGA &amp; 10 khái niệm Verilog cốt lõi</h1>
+        <p class="hero-desc">Phá bỏ tư duy chạy từng dòng của CPU để nắm tư duy mạch chạy song song trên Basys 3 và 10 khối cú pháp xuất hiện trong mọi file Verilog.</p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" id="toggleDoneBtn" aria-pressed="false">Đánh dấu đã học xong</button>
+          <a class="btn" href="#labPanel">Mở phòng thí nghiệm</a>
+          
+          <a class="btn" href="01-goc-re-verilog.md" target="_blank">Bản gốc .md</a>
+        </div>
+        <div class="prereq-strip"><span class="prereq-label">Vị trí trên cây Brainstorm:</span><span>Gốc rễ đầu tiên, không yêu cầu kiến thức Verilog trước đó.</span></div>
+      </section>
+
+      <nav class="section-jump-bar" aria-label="Điều hướng nhanh trong bài">
+        <a class="jump-pill" href="#labPanel">Phòng thí nghiệm tương tác</a><a class="jump-pill" href="#1-i-u-quan-tr-ng-nh-t-tr-c-khi-c-d-ng-co">1. Điều quan trọng nhất trước khi đ...</a><a class="jump-pill" href="#2-10-kh-i-ni-m-g-c-r-xu-t-hi-n-trong-m-i">2. 10 khái niệm gốc rễ xuất hiện tr...</a><a class="jump-pill" href="#3-t-ki-m-tra-nhanh-tr-c-khi-r-nh-nh">3. Tự kiểm tra nhanh trước khi rẽ n...</a><a class="jump-pill" href="#quizSection">Trắc nghiệm chấm điểm</a>
+      </nav>
+
+      <section class="lab-panel" id="labPanel" aria-label="Phòng thí nghiệm tương tác">
+        <div class="lab-header">
+          <div class="lab-header-text">
+            <h2>Phòng thí nghiệm 01: CPU tuần tự vs FPGA song song &amp; Thử nghiệm Bus 8-bit</h2>
+            <p>Bấm đánh từng nhịp clock để thấy 4 khối VoiceBridge chạy cùng lúc trên FPGA, bật/tắt 8 bit trực tiếp và xem sự khác biệt sống còn giữa &lt;= và =.</p>
+          </div>
+          <span class="lab-badge">LAB TƯƠNG TÁC</span>
+        </div>
+        <div class="lab-body" id="labMount"></div>
+      </section>
+
+      <article class="lesson-article">
+        <h2 id="1-i-u-quan-tr-ng-nh-t-tr-c-khi-c-d-ng-co">1. Điều quan trọng nhất trước khi đọc dòng code đầu tiên: Verilog KHÔNG PHẢI Python hay C!</h2>
+<p>Nếu bạn từng thấy code Python hay C, CPU sẽ chạy <strong>từng dòng một từ trên xuống dưới</strong>.</p>
+<p><strong>Verilog thì hoàn toàn ngược lại:</strong> Bạn KHÔNG viết chương trình để CPU chạy, mà bạn đang <strong>mô tả sơ đồ dây điện và các con chip logic</strong> để Vivado &quot;đúc&quot; thành <strong>mạch điện vật lý thật</strong> bên trong chip FPGA Artix-7 trên bo Basys 3!</p>
+<ul><li>Trong FPGA Basys 3, <strong>tất cả các khối đều chạy SONG SONG cùng một lúc</strong>:<ul><li>Khối đọc Micro I2S chạy liên tục.</li><li>Khối phát Loa I2S chạy liên tục.</li><li>Khối nhận/gửi UART 2 Mbaud chạy liên tục.</li><li>Khối quét 4 số LED 7 đoạn chạy liên tục.</li><li>Khối điều khiển màn hình LCD1602 chạy liên tục.</li></ul></li><li>Không ai phải &quot;đợi&quot; ai như CPU 1 nhân! Đó là lý do FPGA làm âm thanh song công cực mượt, không bao giờ khựng hình.</li></ul>
+<hr />
+<h2 id="2-10-kh-i-ni-m-g-c-r-xu-t-hi-n-trong-m-i">2. 10 khái niệm gốc rễ xuất hiện trong MỌI file <code>.v</code> của dự án</h2>
+<p>Chỉ cần nắm chắc 10 viên gạch này, bạn đã đọc hiểu được hơn 80% cú pháp của tất cả 12 file Verilog trong dự án!</p>
+<h3 id="kh-i-ni-m-1-module-endmodule-m-t-con-ic-">Khái niệm 1: <code>module ... endmodule</code> — Một &quot;con IC / hộp đen&quot;</h3>
+<p>Mỗi file <code>.v</code> mô tả một &quot;hộp đen&quot; phần cứng gọi là <code>module</code>, có các chân cắm đầu vào (<code>input</code>) và đầu ra (<code>output</code>):</p>
+<div class="code-block-wrap"><div class="code-block-bar"><span>Verilog RTL</span><button type="button" class="code-copy-btn">Chép code</button></div><pre><code><span class="tok-kw">module</span> ten_khoi #(
+    <span class="tok-kw">parameter</span> SO_THAM_SO = <span class="tok-num">50</span>     <span class="tok-cmt">// Cấu hình cố định trước khi nạp mạch</span>
+)(
+    <span class="tok-kw">input</span>  <span class="tok-type">wire</span>       clk,        <span class="tok-cmt">// Chân vào 1 bit</span>
+    <span class="tok-kw">input</span>  <span class="tok-type">wire</span> [<span class="tok-num">7</span>:<span class="tok-num">0</span>] data_in,    <span class="tok-cmt">// Chân vào 8 bit (1 bus gồm 8 sợi dây)</span>
+    <span class="tok-kw">output</span> <span class="tok-type">reg</span>        done        <span class="tok-cmt">// Chân ra 1 bit (có nhớ giá trị)</span>
+);
+    <span class="tok-cmt">// ... mạch điện bên trong hộp đen ...</span>
+<span class="tok-kw">endmodule</span></code></pre></div>
+<ul><li><code>parameter</code> giống như <strong>thông số đặt hàng trước khi đúc chip</strong> (ví dụ: đúc bộ đếm 10 ms khi chạy thật, nhưng khi mô phỏng chỉ đếm 4 nhịp cho nhanh).</li><li><code>localparam</code> là <strong>hằng số nội bộ</strong> bên trong module, bên ngoài không sửa được.</li></ul>
+<hr />
+<h3 id="kh-i-ni-m-2-wire-vs-reg-s-i-d-y-ng-vs-nh">Khái niệm 2: <code>wire</code> vs <code>reg</code> — &quot;Sợi dây đồng&quot; vs &quot;Ô nhớ (Flip-Flop)&quot;</h3>
+<p>Đây là chỗ người mới dễ nhầm nhất, nhưng thực ra siêu đơn giản:</p>
+<div class="table-wrap"><table><thead><tr><th>Loại</th><th>Bản chất phần cứng</th><th>Cách dùng trong dự án</th></tr></thead><tbody><tr><td><code>wire</code></td><td><strong>Sợi dây đồng trần</strong> — không nhớ được gì. Điện đầu vào đổi là đầu ra đổi ngay lập tức.</td><td>Dùng với lệnh <code>assign a = b &amp; c;</code> hoặc để nối chân giữa 2 module con.</td></tr><tr><td><code>reg</code></td><td>Thường là <strong>ô nhớ Flip-Flop</strong> — giữ nguyên giá trị cũ cho tới khi có nhịp đồng hồ (<code>posedge clk</code>) bảo nó cập nhật giá trị mới. <em>(Ngoại lệ: khi viết trong <code>always @(*)</code>, <code>reg</code> chỉ là quy ước cú pháp của Verilog, thực chất tổng hợp ra mạch tổ hợp không có nhớ.)</em></td><td>Dùng bên trong khối <code>always @(posedge clk)</code> (có nhớ) hoặc <code>always @(*)</code> (tổ hợp).</td></tr></tbody></table></div>
+<hr />
+<h3 id="kh-i-ni-m-3-clock-clk-100-mhz-reset-rst-">Khái niệm 3: Clock (<code>clk</code> = 100 MHz) &amp; Reset (<code>rst</code>) — &quot;Nhịp tim&quot; của toàn bộ FPGA</h3>
+<ul><li>Trên Basys 3 có một bộ dao động thạch anh cấp xung vuông <strong>100 MHz</strong> vào chân <code>W5</code> (<code>clk</code>).</li><li><code>100 MHz</code> nghĩa là trong <strong>1 giây</strong>, xung <code>clk</code> nhảy từ <code>0 → 1</code> đúng <strong>100.000.000 lần</strong>!<ul><li>1 chu kỳ clock = <code>1 / 100.000.000</code> giây = <strong>10 ns</strong> (10 phần tỷ giây).</li><li>Muốn đợi <strong>1 ms</strong> → đếm <code>100.000</code> chu kỳ clock.</li><li>Muốn đợi <strong>10 ms</strong> → đếm <code>1.000.000</code> chu kỳ clock (bạn sẽ gặp ngay số này ở Bài 02 <code>debounce.v</code>!).</li></ul></li><li><strong><code>posedge clk</code></strong> nghĩa là <strong>sườn lên của xung clock</strong> (khoảnh khắc <code>clk</code> vừa bật từ <code>0</code> lên <code>1</code>). Tất cả Flip-Flop trong dự án chỉ thay đổi trạng thái đúng vào sườn lên này — giống cả dàn nhạc cùng đánh một nhịp theo gậy chỉ huy!</li><li><strong><code>rst</code> (Reset)</strong>: Khi bạn bấm nút giữa <code>BTNC</code> trên Basys 3, <code>rst = 1</code>, mọi ô nhớ lập tức quay về giá trị sạch ban đầu (<code>0</code>, trạng thái nghỉ <code>IDLE</code>).</li></ul>
+<hr />
+<h3 id="kh-i-ni-m-4-c-ch-vi-t-s-nh-ph-n-th-p-l-c">Khái niệm 4: Cách viết số nhị phân / thập lục phân &amp; Độ rộng bit</h3>
+<p>Trong phần cứng, số bit là tối quan trọng vì nó quyết định số sợi dây đồng thực tế! Cú pháp chuẩn:</p>
+<div class="code-block-wrap"><div class="code-block-bar"><span>TEXT</span><button type="button" class="code-copy-btn">Chép code</button></div><pre><code>&lt;số_bit&gt;&#x27;&lt;hệ_cơ_số&gt;&lt;giá_trị&gt;</code></pre></div>
+<p>Ví dụ xuất hiện đầy trong dự án:</p>
+<ul><li><code>1&#x27;b0</code>, <code>1&#x27;b1</code>: 1 bit nhị phân (<code>b</code> = binary), giá trị 0 hoặc 1.</li><li><code>2&#x27;b11</code>: 2 bit nhị phân = <code>11</code> (= 3).</li><li><code>4&#x27;d9</code>: 4 bit thập phân (<code>d</code> = decimal) = số 9 (<code>1001</code>).</li><li><code>8&#x27;h4B</code>: 8 bit thập lục phân (<code>h</code> = hex) = <code>0100_1011</code> (mã ASCII chữ <code>&#x27;K&#x27;</code>, byte Credit của dự án!).</li><li><code>24&#x27;sd0</code>: 24 bit <strong>có dấu</strong> (<code>s</code> = signed), giá trị 0.</li><li>Dấu gạch dưới <code>_</code> trong <code>1_000_000</code> hay <code>7&#x27;b100_0000</code> chỉ để <strong>người đọc dễ nhìn</strong>, Verilog bỏ qua nó.</li></ul>
+<hr />
+<h3 id="kh-i-ni-m-5-bus-bit-msb-lsb-c-t-bit-slic">Khái niệm 5: Bus bit <code>[MSB:LSB]</code>, Cắt bit (Slicing) &amp; Ghép bit (Concatenation <code>{ }</code>)</h3>
+<p>Một tín hiệu nhiều bit gọi là <strong>vector (bus)</strong>:</p>
+<div class="code-block-wrap"><div class="code-block-bar"><span>Verilog RTL</span><button type="button" class="code-copy-btn">Chép code</button></div><pre><code><span class="tok-type">reg</span> [<span class="tok-num">7</span>:<span class="tok-num">0</span>] rx_data;   <span class="tok-cmt">// 8 sợi dây đánh số từ bit 7 (trái nhất, MSB) đến bit 0 (phải nhất, LSB)</span></code></pre></div>
+<ul><li><strong>Lấy 1 bit:</strong> <code>rx_data[7]</code> là bit cao nhất (bit dấu / bit đánh dấu đầu gói âm thanh trong dự án!).</li><li><strong>Cắt 1 đoạn bit:</strong> <code>hold[23:17]</code> lấy 7 bit từ bit 23 xuống bit 17.</li><li><strong>Ghép nhiều mảnh thành 1 bus lớn bằng dấu ngoặc nhọn <code>{ , }</code>:</strong><div class="code-block-wrap"><div class="code-block-bar"><span>VERILOG</span><button type="button" class="code-copy-btn">Chép code</button></div><pre><code>{<span class="tok-num">1&#x27;b1</span>, hold[<span class="tok-num">23</span>:<span class="tok-num">17</span>]}      <span class="tok-cmt">// Ghép 1 bit &#x27;1&#x27; ở đầu + 7 bit dữ liệu = thành 1 byte 8 bit!</span>
+{sync[<span class="tok-num">0</span>], sig_in}        <span class="tok-cmt">// Dịch sang trái 1 bit: bit cũ đẩy lên vị trí 1, bit mới nhét vào vị trí 0!</span></code></pre></div><blockquote><p>Phép ghép <code>{...}</code> là &quot;vũ khí bí mật&quot; của Verilog — bạn sẽ thấy nó xuất hiện trong <strong>tất cả 12 file</strong> của dự án để dịch bit (shift register) và đóng gói UART/I2S/I2C!</p></blockquote></li></ul>
+<hr />
+<h3 id="kh-i-ni-m-6-hai-lo-i-kh-i-m-ch-m-ch-t-h-">Khái niệm 6: Hai loại khối mạch — Mạch tổ hợp (<code>assign</code> / <code>always @*</code>) vs Mạch tuần tự (<code>always @(posedge clk)</code>)</h3>
+<ol><li><strong>Mạch tổ hợp (Combinational)</strong> — <em>Không có nhớ, tính tức thì</em>:<div class="code-block-wrap"><div class="code-block-bar"><span>VERILOG</span><button type="button" class="code-copy-btn">Chép code</button></div><pre><code><span class="tok-type">wire</span> tick = (div_cnt == CLK_DIV_HALF - <span class="tok-num">1</span>);   <span class="tok-cmt">// Hoặc: assign busy = active;</span></code></pre></div></li></ol>
+<p>Bất cứ lúc nào <code>div_cnt</code> bằng <code>15</code>, dây <code>tick</code> bật lên <code>1</code> ngay lập tức; sang <code>0</code> là <code>tick</code> tắt về <code>0</code> ngay. Khi logic nhiều nhánh <code>if</code>/<code>case</code> hơn, ta viết <code>always @(*)</code>:</p>
+<div class="code-block-wrap"><div class="code-block-bar"><span>Verilog RTL</span><button type="button" class="code-copy-btn">Chép code</button></div><pre><code>   <span class="tok-kw">always</span> @(*) <span class="tok-kw">begin</span>
+       <span class="tok-kw">case</span> (dig_sel)
+           <span class="tok-num">2&#x27;d0</span>: an = <span class="tok-num">4&#x27;b1110</span>;
+           <span class="tok-num">2&#x27;d1</span>: an = <span class="tok-num">4&#x27;b1101</span>;
+           ...
+       <span class="tok-kw">endcase</span>
+   <span class="tok-kw">end</span></code></pre></div>
+<ol><li><strong>Mạch tuần tự (Sequential)</strong> — <em>Có ô nhớ Flip-Flop, chỉ cập nhật khi có <code>posedge clk</code></em>:<div class="code-block-wrap"><div class="code-block-bar"><span>VERILOG</span><button type="button" class="code-copy-btn">Chép code</button></div><pre><code><span class="tok-kw">always</span> @(<span class="tok-kw">posedge</span> clk) <span class="tok-kw">begin</span>
+<span class="tok-kw">if</span> (rst)
+cnt &lt;= <span class="tok-num">0</span>;
+<span class="tok-kw">else</span>
+cnt &lt;= cnt + <span class="tok-num">1&#x27;b1</span>;
+<span class="tok-kw">end</span></code></pre></div></li></ol>
+<hr />
+<h3 id="kh-i-ni-m-7-quy-t-c-v-ng-non-blocking-vs">Khái niệm 7: QUY TẮC VÀNG — <code>&lt;=</code> (Non-blocking) vs <code>=</code> (Blocking)</h3>
+<p>Rất nhiều người mới bị bug chết người vì lẫn hai dấu này. Hãy nhớ đúng 2 câu:</p>
+<ul><li><strong>Trong <code>always @(posedge clk)</code> (mạch có nhớ) → LUÔN DÙNG <code>&lt;=</code> (gán đồng thời)!</strong><ul><li>Nghĩa là: ở khoảnh khắc sườn lên <code>clk</code>, <strong>tất cả vế phải được đọc cùng một lúc trước</strong>, rồi <strong>tất cả vế trái mới đồng loạt cập nhật</strong> ở cuối nhịp.</li><li>Ví dụ kinh điển:</li></ul><div class="code-block-wrap"><div class="code-block-bar"><span>VERILOG</span><button type="button" class="code-copy-btn">Chép code</button></div><pre><code>a &lt;= b;
+b &lt;= a;   <span class="tok-cmt">// Hoán đổi giá trị của a và b trong ĐÚNG 1 nhịp clock!</span></code></pre></div><ul><li>Và một chiêu cực hay dùng khắp dự án — <strong>Tạo xung rộng đúng 1 chu kỳ clock (1-cycle pulse)</strong>:</li></ul><div class="code-block-wrap"><div class="code-block-bar"><span>VERILOG</span><button type="button" class="code-copy-btn">Chép code</button></div><pre><code><span class="tok-kw">always</span> @(<span class="tok-kw">posedge</span> clk) <span class="tok-kw">begin</span>
+valid &lt;= <span class="tok-num">1&#x27;b0</span>;          <span class="tok-cmt">// Mặc định mỗi nhịp đặt về 0</span>
+<span class="tok-kw">if</span> (xong_viec)
+valid &lt;= <span class="tok-num">1&#x27;b1</span>;      <span class="tok-cmt">// Nếu vừa xong việc -&gt; ghi đè thành 1 (chỉ đúng nhịp này!)</span>
+<span class="tok-kw">end</span></code></pre></div></li></ul>
+<p>Trong cùng 1 khối <code>always</code>, lệnh gán <code>&lt;=</code> đứng <strong>sau cùng</strong> sẽ thắng. Nên ở nhịp <code>xong_viec == 1</code>, <code>valid</code> bật lên <code>1</code>; sang nhịp ngay sau đó, <code>valid</code> tự động rơi về <code>0</code>!</p>
+<ul><li><strong>Trong <code>always @(*)</code> (mạch tổ hợp) và <code>function</code> → LUÔN DÙNG <code>=</code> (gán tuần tự tức thì)!</strong></li></ul>
+<hr />
+<h3 id="kh-i-ni-m-8-c-c-to-n-t-thao-t-c-bit-c-c-">Khái niệm 8: Các toán tử thao tác bit cực hay gặp trong dự án</h3>
+<div class="table-wrap"><table><thead><tr><th>Ký hiệu</th><th>Ý nghĩa</th><th>Ví dụ thật trong VoiceBridge</th></tr></thead><tbody><tr><td><code>~a</code></td><td>Đảo từng bit (NOT): <code>0→1</code>, <code>1→0</code></td><td><code>assign amp_sd = ~rst;</code> (bật ampli khi KHÔNG reset)</td></tr><tr><td><code>!a</code></td><td>Phủ định logic (0 → 1, khác 0 → 0)</td><td><code>if (!r)</code> (nếu chân RX xuống mức 0)</td></tr><tr><td><code>a &amp; b</code>, <code>a | b</code>, <code>a ^ b</code></td><td>AND, OR, XOR từng bit</td><td><code>do_wr = wr_en &amp; ~full &amp; enable;</code></td></tr><tr><td><code>&amp;x</code> (1 ngôi)</td><td><strong>AND thu gọn</strong>: bằng <code>1</code> CHỈ KHI <strong>tất cả</strong> bit của <code>x</code> đều là <code>1</code>!</td><td><code>credit = do_rd &amp; (&amp;rd_cnt);</code> (khi <code>rd_cnt</code> đạt <code>8&#x27;b1111_1111 = 255</code>!)</td></tr><tr><td><code>|x</code> (1 ngôi)</td><td><strong>OR thu gọn</strong>: bằng <code>1</code> nếu <strong>ít nhất 1 bit</strong> của <code>x</code> là <code>1</code>!</td><td><code>bar[i] = |peak[23:10];</code> (kiểm tra biên độ có vượt ngưỡng không!)</td></tr><tr><td><code>x &gt;&gt; n</code></td><td>Dịch phải <code>n</code> bit = <strong>chia cho <span class="math-inline">2<sup>n</sup></span></strong> (không tốn mạch chia!)</td><td><code>peak &gt;&gt; 12</code> = chia <code>peak</code> cho 4096!</td></tr><tr><td><code>cond ? A : B</code></td><td>Bộ chọn kênh (MUX): nếu <code>cond</code> đúng lấy <code>A</code>, sai lấy <code>B</code></td><td><code>mic_sample = sw0_db ? right_data : left_data;</code></td></tr></tbody></table></div>
+<hr />
+<h3 id="kh-i-ni-m-9-clog2-n-t-t-nh-s-bit-c-n-thi">Khái niệm 9: <code>$clog2(N)</code> — Tự tính số bit cần thiết cho bộ đếm</h3>
+<ul><li><code>$clog2(N)</code> là <strong>hàm tính <span class="math-inline">⌈ log<sub>2</sub>(N) ⌉</span> lúc biên dịch</strong> (không tạo mạch toán học).</li><li>Ví dụ: muốn đếm đến <code>50</code> (<code>CLKS_PER_BIT = 50</code>) → <code>$clog2(50) = 6</code> vì <span class="math-inline">2<sup>5</sup> = 32 < 50 ≤ 64 = 2<sup>6</sup></span>. Vậy bộ đếm chỉ cần khai báo <code>reg [5:0] cnt;</code> (6 Flip-Flop, không thừa không thiếu!).</li></ul>
+<hr />
+<h3 id="kh-i-ni-m-10-active-low-tr-ng-th-i-tr-kh">Khái niệm 10: Active-Low &amp; Trạng thái trở kháng cao <code>1&#x27;bz</code></h3>
+<ol><li><strong>Active-Low (tích cực mức thấp):</strong><ul><li>Bình thường <code>1 = bật</code>, <code>0 = tắt</code> (Active-High, như <code>LED0..15</code> trên Basys 3).</li><li>Riêng <strong>LED 7 đoạn</strong> trên Basys 3 được nối cực dương chung (Common Anode), nên <strong><code>0</code> mới làm LED sáng</strong>, còn <code>1</code> là tắt! (Bạn sẽ gặp ở Bài 04 <code>seven_seg_ctrl.v</code>.)</li></ul></li><li><strong>Trạng thái <code>1&#x27;bz</code> (High-Z = thả nổi / ngắt kết nối):</strong><ul><li>Ngoài <code>0</code> (0V) và <code>1</code> (3.3V), chân FPGA còn có trạng thái <strong><code>1&#x27;bz</code></strong>: ngắt bộ lái đầu ra giống như <strong>rút tay ra khỏi sợi dây</strong>, để điện trở kéo lên (pull-up) tự kéo dây lên 3.3V hoặc cho thiết bị khác kéo xuống 0V mà không bị chập nguồn!</li><li>Đây là nền tảng của chuẩn <strong>I2C Open-Drain</strong> (bạn sẽ gặp ở Bài 10 <code>i2c_master.v</code> và Bài 12 <code>voicebridge_top.v</code>).</li></ul></li></ol>
+<hr />
+<h2 id="3-t-ki-m-tra-nhanh-tr-c-khi-r-nh-nh">3. Tự kiểm tra nhanh trước khi rẽ nhánh</h2>
+<ol><li>Tại sao trong <code>always @(posedge clk)</code> ta dùng <code>&lt;=</code> thay vì <code>=</code>?<details class="qa-reveal"><summary>Xem giải thích đáp án</summary><div class="qa-reveal-body">Vì tất cả Flip-Flop cập nhật đồng thời đúng sườn lên clock; <code>&lt;=</code> mô tả đúng hành vi đọc giá trị cũ cùng lúc rồi chốt giá trị mới.</div></details></li><li>Nếu <code>cnt</code> là thanh ghi 8 bit <code>8&#x27;b1111_1111</code> (255), biểu thức <code>&amp;cnt</code> cho ra giá trị mấy?<details class="qa-reveal"><summary>Xem giải thích đáp án</summary><div class="qa-reveal-body">Bằng <code>1&#x27;b1</code> (vì tất cả 8 bit đều là <code>1</code>). Chỉ cần 1 bit bằng <code>0</code> thì <code>&amp;cnt</code> lập tức thành <code>1&#x27;b0</code>.</div></details></li><li>Một xung clock <code>100 MHz</code> dài bao nhiêu nanô-giây (<code>ns</code>)?<details class="qa-reveal"><summary>Xem giải thích đáp án</summary><div class="qa-reveal-body"><span class="math-inline">1 / 100 000 000 s = 10 ns</span>.</div></details></li></ol>
+<hr />
+      </article>
+
+      
+      
+    <section class="quiz-section" id="quizSection" aria-label="Trắc nghiệm kiểm tra kiến thức">
+      <div class="quiz-head">
+        <h2>Kiểm tra nhanh kiến thức bài này (tự chấm điểm ngay)</h2>
+        <span class="quiz-score" id="quizScore">Điểm: 0 / 3</span>
+      </div>
+      
+        <div class="quiz-item" data-answer="1" data-explain="Vivado tổng hợp Verilog thành các cổng logic và Flip-Flop vật lý, nên mọi khối phần cứng hoạt động song song đúng nhịp clock 100 MHz.">
+          <div class="quiz-q">Câu 1: Điểm khác biệt cốt lõi nhất giữa chạy code Python/C trên CPU 1 nhân và nạp Verilog lên FPGA Basys 3 là gì?</div>
+          <div class="quiz-opts"><button type="button" class="quiz-opt">A. Verilog chạy nhanh hơn vì dùng trình biên dịch C++</button><button type="button" class="quiz-opt">B. Verilog mô tả mạch điện vật lý thật, tất cả các khối (I2S, UART, LCD, LED) chạy song song cùng một lúc</button><button type="button" class="quiz-opt">C. FPGA chỉ chạy được 1 vòng lặp while(1) tại một thời điểm</button></div>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        
+        <div class="quiz-item" data-answer="0" data-explain="Phép gán không chặn &lt;= mô phỏng chính xác các Flip-Flop chốt dữ liệu song song ở sườn lên clock.">
+          <div class="quiz-q">Câu 2: Trong khối always @(posedge clk), nếu viết a &lt;= b; b &lt;= a; (ban đầu a=5, b=9) thì sau 1 nhịp clock kết quả là gì?</div>
+          <div class="quiz-opts"><button type="button" class="quiz-opt">A. a = 9, b = 5 (hoán đổi đúng vì cả hai vế phải được đọc đồng thời trước khi cập nhật)</button><button type="button" class="quiz-opt">B. a = 9, b = 9 (vì a bị ghi đè trước)</button><button type="button" class="quiz-opt">C. a = 5, b = 5</button></div>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        
+        <div class="quiz-item" data-answer="2" data-explain="Toán tử AND thu gọn &amp;x gom toàn bộ bit bằng phép AND lại thành 1 bit duy nhất; audio_player.v dùng chính chiêu này để tạo xung Credit.">
+          <div class="quiz-q">Câu 3: Với thanh ghi 8 bit reg [7:0] rd_cnt = 8&#x27;b1111_1111, giá trị của toán tử thu gọn &amp;rd_cnt là bao nhiêu?</div>
+          <div class="quiz-opts"><button type="button" class="quiz-opt">A. 1&#x27;b0</button><button type="button" class="quiz-opt">B. 8&#x27;hFF</button><button type="button" class="quiz-opt">C. 1&#x27;b1 (chỉ bằng 1 khi TẤT CẢ 8 bit đều bằng 1)</button></div>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        
+    </section>
+    
+
+      <nav class="lesson-footer-nav" aria-label="Chuyển bài học">
+        <a class="footer-card" href="index.html"><span class="footer-card-dir">Trang chủ</span><span class="footer-card-title">Quay về Mục lục Khóa học</span></a>
+        <a class="footer-card" href="../VERILOG_BRAINSTORM_MAP.html"><span class="footer-card-dir">Toàn cảnh</span><span class="footer-card-title">Mở Sơ đồ Cây Brainstorm SVG</span></a>
+        <a class="footer-card" href="02-debounce.html"><span class="footer-card-dir">Bài tiếp theo</span><span class="footer-card-title">Bài 02: Chống rung nút bấm (debounce.v)</span></a>
+      </nav>
+    </main>
+  </div>
+  <script src="assets/labs-part1.js"></script>
+  <script src="assets/course.js"></script>
+</body>
+</html>
